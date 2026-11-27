@@ -30,14 +30,18 @@ if (-not (Test-Path $DistDir)) { New-Item -ItemType Directory -Force -Path $Dist
 if (Test-Path $SpecWork) { Remove-Item $SpecWork -Recurse -Force -ErrorAction SilentlyContinue }
 New-Item -ItemType Directory -Force -Path $SpecWork | Out-Null
 
-$PyInstaller = Get-Command pyinstaller.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source
+$PyInstaller = $null
 $PyPrefix = @()
-if (-not $PyInstaller) {
-    # Fall back to the module (pip often installs PyInstaller without putting pyinstaller.exe on PATH)
-    & python -m PyInstaller --version *> $null
-    if ($LASTEXITCODE -eq 0) {
-        $PyInstaller = "python"
-        $PyPrefix = @("-m", "PyInstaller")
+# Prefer the module entry point: the console-script shim in Scripts\ can be blocked by
+# application control, and it resolves to the same package anyway.
+& python -m PyInstaller --version *> $null
+if ($LASTEXITCODE -eq 0) {
+    $PyInstaller = "python"
+    $PyPrefix = @("-m", "PyInstaller")
+} else {
+    $cmd = Get-Command pyinstaller.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source
+    if ($cmd) {
+        $PyInstaller = $cmd
     } else {
         throw "PyInstaller is not installed. Install it with:  python -m pip install pyinstaller"
     }
