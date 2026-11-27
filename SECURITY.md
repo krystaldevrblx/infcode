@@ -6,7 +6,7 @@ code is. Everything here can be checked in this repository; nothing is hidden or
 
 ## What infcode is
 
-A free, open-source (MIT) Windows/Linux helper for **OpenCode** (opencode.ai), the AI coding app. OpenCode's
+A free, open-source (MIT) Windows helper for **OpenCode** (opencode.ai), the AI coding app. OpenCode's
 free tier limits usage per internet (IP) address. infcode sends only OpenCode's traffic through a local proxy
 (`127.0.0.1:41987`) over Cloudflare WARP, Tor or the user's own proxy. When OpenCode shows the free-limit error,
 infcode switches that route to a new IP address and types "continue" into the chat so it resumes.

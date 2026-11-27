@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/krystaldevrblx/infcode/assets/img/infcode-wordmark-dark.svg">
-    <img src="https://github.com/krystaldevrblx/infcode/assets/img/infcode-wordmark.svg" alt="infcode" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/infcode-wordmark-dark.svg">
+    <img src="assets/brand/infcode-wordmark.svg" alt="infcode" width="360">
   </picture>
 </p>
 
@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/krystaldevrblx/infcode"><img alt="Download" src="https://img.shields.io/badge/Download-Windows-f2b318?style=for-the-badge&labelColor=1f2125"></a>
-  <a href="https://github.com/krystaldevrblx/infcode"><img alt="Website: github.com/krystaldevrblx/infcode" src="https://img.shields.io/badge/Web-github.com/krystaldevrblx/infcode-efede6?style=for-the-badge&labelColor=1f2125"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-efede6?style=for-the-badge&labelColor=1f2125"></a>
+  <a href="https://github.com/krystaldevrblx/infcode/releases/latest"><img alt="Download" src="https://img.shields.io/badge/Download-Windows-3b82f6?style=for-the-badge&labelColor=0b0e14"></a>
+  <a href="https://github.com/krystaldevrblx/infcode"><img alt="Website: github.com/krystaldevrblx/infcode" src="https://img.shields.io/badge/Web-github.com/krystaldevrblx/infcode-e6eaf2?style=for-the-badge&labelColor=0b0e14"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-e6eaf2?style=for-the-badge&labelColor=0b0e14"></a>
 </p>
 
-![infcode](https://github.com/krystaldevrblx/infcode/assets/img/ui-preview.png)
+![infcode](assets/ui-preview.png)
 
 ---
 
@@ -39,7 +39,7 @@ It's free and open source (MIT). It never asks for money or an account.
 
 | | |
 |---|---|
-| **Windows 10 or 11** (64-bit) | Linux works too (see [For advanced users](#for-advanced-users)). |
+| **Windows 10 or 11** (64-bit) | Required. |
 | **OpenCode** | The Desktop app or the `opencode` command. [Get OpenCode](https://opencode.ai/) |
 | **Cloudflare WARP** (free) | The "1.1.1.1" app. infcode uses it to get fresh addresses. [Get WARP](https://one.one.one.one/) |
 | **Microsoft Edge WebView2** | Windows 10 and 11 normally have it already. |
@@ -50,7 +50,7 @@ You do **not** need Python or any coding knowledge.
 
 1. **Install OpenCode** and open it once so it sets itself up.
 2. **Install Cloudflare WARP** and open it once to accept its terms. No account needed, and you don't have to switch it on.
-3. **Download `infcode.exe`** from **[github.com/krystaldevrblx/infcode](https://github.com/krystaldevrblx/infcode)** and open it. Nothing to install: it runs from
+3. **Download `infcode.exe`** from the **[Releases page](https://github.com/krystaldevrblx/infcode/releases/latest)** and open it. Nothing to install: it runs from
    anywhere. The first start can take up to a minute while Windows checks the file. The first screen checks that WARP
    and OpenCode are there and sets everything up.
 4. **Use OpenCode as usual.** That's it. infcode updates itself.
@@ -168,7 +168,6 @@ The full list, with every internet connection and the file in the code that does
 
 **Uninstall:** open infcode, switch to **Advanced** and press **Uninstall** (under Setup). That stops the background
 helpers, removes the startup entry and puts OpenCode back as it was. Then delete `infcode.exe`.
-On Linux, run `bash uninstall.sh` from the source folder.
 
 ---
 
@@ -201,19 +200,6 @@ OpenCode Desktop / CLI
 `infcode.exe --doctor` runs a health check in the terminal, `infcode.exe --hop` gets a new address, and
 `infcode.exe --tray` starts in the tray. After setup, the `opencode` command is routed through infcode automatically,
 and these commands work in any new terminal: `infcode` (open the app), `infcode-hop` and `infcode-doctor`.
-</details>
-
-<details>
-<summary><b>Linux (desktop, server or VPS)</b></summary>
-
-```bash
-bash install.sh
-```
-
-Works on Debian/Ubuntu, Fedora, Arch, openSUSE and NixOS. Installs two systemd services (keeper + guard), runs WARP
-in local-proxy mode so your normal routing and SSH are never touched, and sends "continue" by itself after a hop.
-It adds `infcode-hop` and `infcode-doctor` (the Linux side still uses the old internal name, so
-existing installs keep working).
 </details>
 
 <details>
