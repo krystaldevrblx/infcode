@@ -178,6 +178,7 @@ $ArgsList = @(
     "--hidden-import", "pystray._win32",
     "--hidden-import", "PIL.Image",
     "--hidden-import", "PIL.ImageDraw",
+    "--hidden-import", "PIL.ImageGrab",
     "--hidden-import", "winreg"
 )
 
