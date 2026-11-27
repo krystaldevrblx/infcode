@@ -70,6 +70,11 @@ $Excludes = @(
     "PIL._imagingcms", "PIL.ImageCms", "PIL._imagingmath", "PIL.ImageMath"
 )
 
+# Derived builds can exclude extra modules without editing this file (comma-separated).
+if ($env:INFCODE_EXCLUDE_MODULES) {
+    $Excludes += @($env:INFCODE_EXCLUDE_MODULES.Split(",") | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+}
+
 $IconPath = Join-Path $SrcDir "assets\infcode.ico"
 if (-not (Test-Path $IconPath)) {
     $IconPath = Join-Path $Root "windows\assets\infcode.ico"
