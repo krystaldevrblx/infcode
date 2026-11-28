@@ -1048,13 +1048,6 @@ class AvatarControlApi:
     """Backend controller exposed to the Avatar WebView2 UI."""
 
     def __init__(self) -> None:
-        self._migration: dict = {}
-        try:
-            from ouc_migrate import migrate, needs_migration
-            if needs_migration():
-                self._migration = migrate()
-        except Exception as exc:
-            append_log(DEST_DIR / "logs" / "migration.log", f"migration failed: {exc}")
         ensure_dirs()
         self._egress_lock = threading.Lock()
         self._egress_v6 = ""
@@ -1081,6 +1074,8 @@ class AvatarControlApi:
         self._state_lock = threading.Lock()
         self._token_cache: tuple[float, dict] | None = None
         self._token_lock = threading.Lock()
+        self._radar_cache: tuple[float, dict] | None = None
+        self._radar_lock = threading.Lock()
         threading.Thread(target=self._startup_sync, daemon=True).start()
         self._refresh_egress_async(force=True)
         self._refresh_probe_async(force=True)
@@ -1164,6 +1159,136 @@ class AvatarControlApi:
         data["tray_available"] = bool(self._tray and self._tray.alive)
         data["ui_lang"] = ui_lang()
         return data
+
+    # ---- first-run tour + administrator permission ----
+    def get_onboarding_state(self) -> dict:
+        from infcode_tray import load_settings
+        settings = load_settings()
+        return {"ok": True, "done": bool(settings.get("onboarding_done")),
+                "admin": bool(is_admin()), "version": VERSION}
+
+    def complete_onboarding(self) -> dict:
+        from infcode_tray import save_setting
+        save_setting("onboarding_done", True)
+        return {"ok": True}
+
+    def reset_onboarding(self) -> dict:
+        from infcode_tray import save_setting
+        save_setting("onboarding_done", False)
+        return {"ok": True}
+
+    def get_admin_status(self) -> dict:
+        return {"ok": True, "admin": bool(is_admin()), "supported": sys.platform == "win32",
+                "frozen": bool(getattr(sys, "frozen", False))}
+
+    def relaunch_as_admin(self) -> dict:
+        """Start a second copy through the UAC prompt and hand the window over to it."""
+        if sys.platform != "win32":
+            return {"ok": False, "code": "unsupported",
+                    "message": L("Administrator restart is only available on Windows.",
+                                 "El reinicio como administrador solo existe en Windows.")}
+        try:
+            frozen = bool(getattr(sys, "frozen", False))
+            if frozen:
+                exe = sys.executable
+                params = list(sys.argv[1:])
+                workdir = str(Path(exe).parent)
+            else:
+                script = Path(sys.argv[0]).resolve()
+                exe = _find_pythonw() or sys.executable
+                params = [str(script), *sys.argv[1:]]
+                workdir = str(script.parent)
+            if "--updated" not in params:
+                params.append("--updated")   # the new copy waits for this window instead of focusing it
+            params.append(f"--handoff={os.getpid()}")  # and for this process, so the UI mutex is free
+            rc = int(ctypes.windll.shell32.ShellExecuteW(
+                None, "runas", exe, subprocess.list2cmdline(params), workdir, 1) or 0)
+            if rc <= 32:
+                return {"ok": False, "code": "cancelled",
+                        "message": L("The administrator prompt was closed. Nothing changed.",
+                                     "Se cerró el aviso de administrador. No cambió nada.")}
+            threading.Timer(0.8, self.quit_app).start()
+            return {"ok": True, "code": "launching",
+                    "message": L("Restarting infcode with administrator permission…",
+                                 "Reiniciando infcode con permiso de administrador…")}
+        except Exception as exc:
+            append_log(DEST_DIR / "logs" / "startup.log", f"relaunch_as_admin failed: {exc}")
+            return {"ok": False, "code": "error",
+                    "message": L("Couldn't restart as administrator. Try again from the banner.",
+                                 "No se pudo reiniciar como administrador. Prueba otra vez desde el aviso.")}
+
+    # ---- limit radar, restore points, chat export, openhop switch ----
+    def get_limit_radar(self) -> dict:
+        """Today's free answers, guard events and the daily reset. Cached for 15 s."""
+        with self._radar_lock:
+            cached = self._radar_cache
+            if cached and time.time() - cached[0] <= 15:
+                return cached[1]
+            import power_tools
+            data = power_tools.limit_radar()
+            self._radar_cache = (time.time(), data)
+            return data
+
+    def create_restore_point(self, note: str = "") -> dict:
+        import power_tools
+        r = power_tools.create_restore_point(str(note or ""))
+        if not r.get("ok") and r.get("code") == "no-database":
+            r["message"] = L("OpenCode's database was not found, so there is nothing to save yet.",
+                             "No se encontró la base de datos de OpenCode, así que aún no hay nada que guardar.")
+        return r
+
+    def list_restore_points(self) -> dict:
+        import power_tools
+        return power_tools.list_restore_points()
+
+    def restore_restore_point(self, point_id: str) -> dict:
+        import power_tools
+        r = power_tools.restore_restore_point(str(point_id or ""))
+        if not r.get("ok"):
+            r["message"] = {
+                "bad-id": L("That restore point name is not valid.", "Ese nombre de punto de restauración no es válido."),
+                "missing": L("That restore point no longer exists.", "Ese punto de restauración ya no existe."),
+                "opencode-running": L("Close OpenCode first. Its database cannot be swapped while it is open.",
+                                      "Cierra OpenCode primero. Su base de datos no se puede cambiar mientras está abierto."),
+                "safety-failed": L("Could not save the current state first, so nothing was restored.",
+                                   "No se pudo guardar el estado actual primero, así que no se restauró nada."),
+            }.get(str(r.get("code")), r.get("message") or L("Could not restore that snapshot.",
+                                                           "No se pudo restaurar esa copia."))
+        elif r.get("ok"):
+            r["message"] = L("Restored. Open OpenCode again to see that snapshot.",
+                             "Restaurado. Abre OpenCode otra vez para ver esa copia.")
+        return r
+
+    def open_restore_folder(self) -> dict:
+        import power_tools
+        return power_tools.open_restore_folder()
+
+    def export_chats(self) -> dict:
+        import power_tools
+        r = power_tools.export_chats()
+        if r.get("ok"):
+            r["message"] = L(f"Exported {r.get('chats', 0)} chats to Documents\\infcode-chats.",
+                             f"Se exportaron {r.get('chats', 0)} chats a Documentos\\infcode-chats.")
+        elif r.get("code") == "no-database":
+            r["message"] = L("OpenCode's database was not found.", "No se encontró la base de datos de OpenCode.")
+        return r
+
+    def get_legacy_state(self) -> dict:
+        import legacy_import
+        return legacy_import.detect()
+
+    def import_legacy(self) -> dict:
+        import legacy_import
+        r = legacy_import.import_legacy()
+        if r.get("ok") and not r.get("already"):
+            r["message"] = L("infcode is now in charge. The openhop folder was kept, so you can go back.",
+                             "infcode se encarga ahora. La carpeta de openhop se ha conservado, así que puedes volver.")
+        elif r.get("already"):
+            r["message"] = L("You already switched from openhop.", "Ya cambiaste desde openhop.")
+        elif r.get("code") == "missing":
+            r["message"] = L("The openhop folder was not found, so there is nothing to switch from.",
+                             "No se encontró la carpeta de openhop, así que no hay nada desde lo que cambiar.")
+        return r
 
     def _chat_moves_state(self) -> list:
         """Chats infcode moved to a new chat in the last 30 min (OpenCode limits each chat): for the tray notice."""
@@ -1703,18 +1828,6 @@ class AvatarControlApi:
         The keeper (not this window) owns the :41987 proxy, so closing the window never breaks
         OpenCode. Workers running stale code (e.g. the old 'sys' proxy bug) are restarted once.
         """
-        if self._migration.get("migrated"):
-            # Coming from infcode: put the new scripts, shims, PATH and tasks in place.
-            try:
-                _deploy_scripts_and_shims()
-                if self._migration.get("had_path"):
-                    _update_user_path(True)
-                if self._migration.get("had_tasks"):
-                    self.toggle_autostart(True)
-                self._startup_note = lambda: L("infcode moved your settings over from infcode.",
-                                               "infcode ha traído tus ajustes de infcode.")
-            except Exception as exc:
-                append_log(DEST_DIR / "logs" / "migration.log", f"post-migration setup failed: {exc}")
         installed = (SCRIPTS_DIR / "warp_keeper.py").is_file()
         if installed:
             try:
@@ -4281,6 +4394,21 @@ def _infcode_windows() -> list[tuple[int, str]]:
     return found
 
 
+def _wait_for_process_exit(pid: int, timeout: float = 30.0) -> None:
+    """Wait until a process is really gone (the previous window handing the UI over to us)."""
+    SYNCHRONIZE = 0x00100000
+    try:
+        handle = ctypes.windll.kernel32.OpenProcess(SYNCHRONIZE, False, int(pid))
+        if not handle:
+            return
+        try:
+            ctypes.windll.kernel32.WaitForSingleObject(ctypes.c_void_p(handle), int(timeout * 1000))
+        finally:
+            ctypes.windll.kernel32.CloseHandle(ctypes.c_void_p(handle))
+    except Exception:
+        pass
+
+
 def _wait_for_starting_copy(timeout: float = 60.0, show: bool = True) -> bool:
     """Another infcode window process is running but has no window yet (the first start can take
     a while: Windows checks the exe and unpacks it). Wait for it instead of killing it, which is what
@@ -4383,6 +4511,14 @@ def main() -> int:
             existing = ctypes.windll.user32.FindWindowW(None, WINDOW_TITLE)
         if existing:
             return 0  # infcode was reopened by hand in the meantime; leave that window alone
+    if "--updated" in sys.argv[1:]:
+        # The window we are taking over from may already be gone; wait for its process so the UI mutex is free.
+        for arg in sys.argv[1:]:
+            if arg.startswith("--handoff="):
+                try:
+                    _wait_for_process_exit(int(arg.split("=", 1)[1]))
+                except ValueError:
+                    pass
     if existing:
         if not start_in_tray:
             try:  # tells the running infcode it was opened again (it then checks for a waiting update)
@@ -4479,7 +4615,6 @@ def main() -> int:
         append_log(DEST_DIR / "logs" / "tray.log", f"tray failed to start: {exc}")
     api._start_update_checks()
     api._start_notice_checks()
-    api._start_rank_sync()
     api._start_post_update_checks()
     api._watch_open_requests()
     if start_in_tray and not api._tray:

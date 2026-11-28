@@ -836,7 +836,7 @@ JS = r"""
     panel.innerHTML = '<div class="ohx-tools"><input type="search" class="ohx-q" placeholder="' + esc(T("Search Explorar", "Buscar en Explorar")) + '" value="' + esc(hub.q) + '">' +
       '<select class="ohx-sort"><option value="new"' + (hub.sort === "new" ? " selected" : "") + ">" + esc(T("Newest", "Nuevos")) + '</option><option value="top"' +
       (hub.sort === "top" ? " selected" : "") + ">" + esc(T("Most installed", "Más instalados")) + "</option></select>" +
-      btn(T("Publish", "Publicar"), true, "publish") + '</div><div class="ohx-chips">' + chips + '</div><div class="ohx-list"><div class="ohx-small">' +
+      '</div><div class="ohx-chips">' + chips + '</div><div class="ohx-list"><div class="ohx-small">' +
       esc(T("Loading…", "Cargando…")) + "</div></div>";
     const q = panel.querySelector(".ohx-q");
     let qt = 0;

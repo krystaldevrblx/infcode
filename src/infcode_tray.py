@@ -47,6 +47,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "tray_tip_shown": False,        # one-time "still running in the tray" tip
     "autostart_configured": False,  # first-run default applied
     "language": "auto",             # auto (Spanish if Windows is in Spanish) | en | es
+    "onboarding_done": False,       # the four-step welcome tour has been shown
 }
 
 POLL_SECONDS = 15.0

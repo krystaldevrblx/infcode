@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>infcode 3.1.1 · github.com/krystaldevrblx/infcode</title>
+<title>infcode 1.0.0 · github.com/krystaldevrblx/infcode</title>
 <style>
   /* Inter (latin subset, SIL Open Font License) embedded so it works offline */
   @font-face {
@@ -837,77 +837,6 @@
   @media (prefers-reduced-motion: reduce) {
     .tb.on .tb-live, .tb-fact .num.bump { animation: none; }
   }
-
-  /* ---------- Ranking view ---------- */
-  body[data-view="ranking"] .layout { display: none !important; }
-  body:not([data-view="ranking"]) #rankView { display: none; }
-  .rk { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; animation: rkIn 360ms var(--ease-out) both; }
-  @keyframes rkIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  .rk-card {
-    --c: 12px; position: relative; display: flex; min-width: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0) 45%), var(--g-surface);
-    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
-  }
-  .rk-card[hidden] { display: none; }
-  .rk-join, .rk-me { background: linear-gradient(100deg, rgba(59, 130, 246, 0.08), rgba(0, 0, 0, 0) 55%), var(--g-surface); }
-  .rk-band { width: 6px; flex-shrink: 0; background: var(--brand); }
-  .rk-body { flex: 1; min-width: 0; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
-  .rk-kicker { font-family: var(--display); font-size: 11.5px; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; color: var(--dim); }
-  .rk-title { font-family: var(--display); font-size: 22px; font-weight: 600; color: var(--paper); margin: 0; }
-  .rk-text { font-size: 13px; color: var(--muted); line-height: 1.55; max-width: 760px; margin: 0; }
-  .rk-sub { font-size: 12px; color: var(--dim); }
-  .rk-share { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-  .rk-share b { display: block; font-family: var(--display); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text); font-weight: 600; margin-bottom: 2px; }
-  .rk-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .rk-form-alt { padding-top: 2px; }
-  .rk-at { font-family: var(--display); font-size: 17px; color: var(--brand-text); }
-  .rk-input { width: 220px; }
-  .rk-code-in { width: 130px; text-transform: uppercase; letter-spacing: 2px; font-family: var(--mono); }
-  .rk-code-in::placeholder { text-transform: none; letter-spacing: 0; font-family: var(--sans); }
-  .rk-code-in { width: 150px; }
-  .rk-alt { font-size: 12.5px; color: var(--muted); margin-right: 4px; }
-  .rk-err { font-size: 12.5px; color: var(--bad-text); min-height: 0; }
-  .rk-err:empty { display: none; }
-  .rk-me-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .rk-me-id { flex: 1; min-width: 200px; }
-  .rk-me-name { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 24px; font-weight: 600; color: var(--paper); margin: 2px 0; }
-  .rk-me-name .tag[hidden] { display: none; }
-  .rk-me-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .rk-linkbox { border: 1px dashed var(--brand-line); border-radius: var(--r); padding: 10px 14px; font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
-  .rk-linkbox[hidden], .rk-settings[hidden], #rkReviewNote[hidden] { display: none; }
-  .rk-codebox { display: flex; align-items: baseline; gap: 14px; }
-  .rk-code { font-family: var(--mono); font-size: 28px; letter-spacing: 6px; color: var(--brand-text); user-select: text; }
-  .rk-settings { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
-  .rk-devs-title { font-family: var(--display); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); font-weight: 600; }
-  .rk-devs { display: flex; flex-direction: column; gap: 4px; }
-  .rk-dev { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text); }
-  .rk-dev .rk-sub { flex: 1; }
-  .rk-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-  .rk-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-  .rk-board-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .rk-seg { display: inline-flex; background: var(--g-sunken); border: 1px solid var(--line-strong); border-radius: var(--r); padding: 2px; }
-  .rk-seg button { background: none; border: 0; color: var(--muted); font: 600 12px var(--sans); padding: 6px 11px; border-radius: var(--r-sm); cursor: pointer; }
-  .rk-seg button:hover:not(.active) { color: var(--text); background-color: rgba(236, 233, 222, 0.04); }
-  .rk-seg button.active { background-color: #33353b; color: var(--brand-text); box-shadow: inset 0 -2px 0 var(--brand), var(--sheen); }
-  .rk-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; transition: opacity 120ms var(--ease-out); }
-  .rk-rows.stale { opacity: 0.45; }
-  .rk-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
-  .rk-row:last-child { border-bottom: 0; }
-  .rk-row .pos { font-family: var(--display); font-size: 15px; font-weight: 600; color: var(--dim); }
-  .rk-row .who { font-size: 13.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .rk-row .val { font-family: var(--display); font-size: 15px; font-weight: 500; color: var(--text); }
-  .rk-row.top1 .pos { color: var(--brand); } .rk-row.top2 .pos { color: #d7d4ca; } .rk-row.top3 .pos { color: #c98a4b; }
-  .rk-row.mine { background: var(--brand-soft); box-shadow: inset 3px 0 0 var(--brand); }
-  .rk-row.mine .who { color: var(--brand-text); font-weight: 600; }
-  .rk-row.gap { padding: 2px 10px; color: var(--dim); border-bottom: 0; }
-  .rk-empty { padding: 18px 10px; font-size: 13px; color: var(--muted); }
-  .rk-board-note:empty { display: none; }
-  .rk-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 4px 0 0; border-top: 1px solid var(--line); padding-top: 10px; }
-  .rk-facts div { min-width: 0; }
-  .rk-facts dt { font-family: var(--display); font-size: 10.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rk-facts dd { margin: 2px 0 0; font-family: var(--display); font-size: 15px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-  .rk-facts dd small { font-family: var(--sans); font-size: 11.5px; color: var(--dim); margin-left: 4px; }
-  @media (max-width: 1100px) { .rk-grid { grid-template-columns: minmax(0, 1fr); } }
 
   /* ---------- Main actions ---------- */
   .actions {
@@ -1879,6 +1808,1188 @@
   .report-done-sub { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
   .report-modal .modal-actions { margin-top: 14px; }
   .report-modal [hidden] { display: none !important; }
+
+  /* ==========================================================================
+     infcode · frost
+     Cold light on black. Royal blue for the one action that matters, frost
+     blue for everything that reports. Appended last: it wins over the legacy
+     sheet without touching an id, a handler or a string key.
+     ========================================================================== */
+  :root {
+    --bg: #04060a;
+    --bg-deep: #020308;
+    --surface: #0a0f16;
+    --surface-2: #0e151f;
+    --surface-3: #131d29;
+    --line: rgba(166, 205, 255, 0.09);
+    --line-strong: rgba(166, 205, 255, 0.16);
+    --line-hard: rgba(166, 205, 255, 0.28);
+    --text: #e7f0fa;
+    --muted: #8fa4bc;
+    --dim: #586c84;
+
+    --brand: #7cc4ff;
+    --brand-hi: #b9e2ff;
+    --brand-lo: #4a9df5;
+    --brand-text: #a8d8ff;
+    --brand-soft: rgba(124, 196, 255, 0.10);
+    --brand-line: rgba(124, 196, 255, 0.38);
+    --royal: #1447d6;
+    --royal-hi: #2f6bff;
+    --royal-soft: rgba(47, 107, 255, 0.14);
+    --ink: #040a16;
+    --paper: #f5faff;
+
+    --ok: #7cc4ff;   --ok-text: #b9e2ff;   --ok-soft: rgba(124, 196, 255, 0.12);  --ok-line: rgba(124, 196, 255, 0.40);
+    --warn: #ffc46b; --warn-text: #ffd79a; --warn-soft: rgba(255, 196, 107, 0.12); --warn-line: rgba(255, 196, 107, 0.42);
+    --bad: #ff6b81;  --bad-text: #ffb3be;  --bad-soft: rgba(255, 107, 129, 0.12);  --bad-line: rgba(255, 107, 129, 0.46);
+    --info: #9fb8d4; --info-text: #c6d8ec; --info-soft: rgba(159, 184, 212, 0.10); --info-line: rgba(159, 184, 212, 0.34);
+
+    --g-app:
+      radial-gradient(1100px 520px at 50% -18%, rgba(47, 107, 255, 0.20), rgba(47, 107, 255, 0) 62%),
+      radial-gradient(760px 420px at 100% 0%, rgba(124, 196, 255, 0.10), rgba(124, 196, 255, 0) 58%),
+      linear-gradient(180deg, #05080e 0%, #03050a 100%);
+    --g-bar: rgba(5, 9, 15, 0.82);
+    --g-surface: linear-gradient(180deg, #0b111a 0%, #070b12 100%);
+    --g-raised: linear-gradient(180deg, #111b27 0%, #0b131d 100%);
+    --g-raised-hi: linear-gradient(180deg, #172436 0%, #101a26 100%);
+    --g-sunken: linear-gradient(180deg, #05080d 0%, #070b11 100%);
+    --g-royal: linear-gradient(180deg, #2f6bff 0%, #1447d6 100%);
+    --g-royal-hi: linear-gradient(180deg, #4f86ff 0%, #2f6bff 100%);
+    --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    --r: 16px;
+    --r-sm: 10px;
+    --c: 0px;
+    --sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --display: "Bahnschrift", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  }
+
+  ::selection { background: rgba(124, 196, 255, 0.30); color: var(--paper); }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(166, 205, 255, 0.14);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background-color: rgba(166, 205, 255, 0.26); }
+
+  body { background: var(--g-app), var(--bg); font-size: 13px; }
+
+  /* ---------- Window chrome: a real bar, not a floating card ---------- */
+  .topbar {
+    height: 56px;
+    margin: 0;
+    padding: 0 10px 0 16px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--g-bar);
+    backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+  }
+  .brand { gap: 11px; }
+  .brand .logo { width: 30px; height: 30px; border-radius: 7px; box-shadow: 0 8px 22px -10px rgba(47, 107, 255, 0.8); }
+  .wordmark {
+    font-size: 18px;
+    letter-spacing: -0.1px;
+    color: var(--paper);
+  }
+  .wordmark span { font-weight: 400; color: var(--muted); }
+  .wordmark b { font-weight: 700; }
+  .ver {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.3px;
+    padding: 2px 7px 1px;
+    border-radius: 5px;
+    border-color: var(--line-strong);
+    color: var(--dim);
+  }
+  .top-right { gap: 7px; }
+  .win-controls { margin-left: 8px; gap: 2px; align-items: center; }
+  .win-btn { width: 34px; height: 28px; border-radius: 7px; }
+  .win-btn.close:hover { border-radius: 7px; }
+
+  .status-pill {
+    height: 30px;
+    padding: 0 12px 0 10px;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    text-transform: none;
+    background: rgba(124, 196, 255, 0.05);
+  }
+  .status-pill:has(.dot.ok) { background: rgba(124, 196, 255, 0.09); }
+  .dot { border-radius: 50%; width: 7px; height: 7px; }
+
+  .view-switch {
+    height: 32px;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.34);
+    border-color: var(--line);
+  }
+  .view-switch button {
+    border-radius: 7px;
+    padding: 0 12px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+  }
+  .view-switch button.active { color: var(--brand-hi); }
+  .has-glider > .active { background-color: transparent !important; box-shadow: none !important; }
+  .glider {
+    border-radius: 7px;
+    background: linear-gradient(180deg, rgba(124, 196, 255, 0.20), rgba(124, 196, 255, 0.08));
+    box-shadow: inset 0 0 0 1px var(--brand-line);
+  }
+
+  /* ---------- Workspace ---------- */
+  .main { padding: clamp(14px, 1.4vw, 28px) clamp(16px, 1.8vw, 38px) clamp(20px, 2vw, 36px); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(272px, 22vw, 368px);
+    grid-template-areas:
+      "notice notice"
+      "admin admin"
+      "legacy legacy"
+      "update update"
+      "health actions"
+      "tokens actions"
+      "radar actions"
+      "turbo turbo"
+      "duo duo"
+      "tools tools"
+      "data data"
+      "conn conn"
+      "appset appset"
+      "hint hint";
+    align-items: start;
+    gap: clamp(12px, 1vw, 18px);
+    width: 100%;
+    max-width: none;
+  }
+  #noticeList { grid-area: notice; }
+  #adminBanner { grid-area: admin; }
+  #legacyBanner { grid-area: legacy; }
+  #updateBar { grid-area: update; }
+  #healthPanel { grid-area: health; }
+  #tokenPanel { grid-area: tokens; }
+  #radarPanel { grid-area: radar; }
+  .actions { grid-area: actions; align-self: stretch; }
+  #turboPanel { grid-area: turbo; }
+  .duo { grid-area: duo; }
+  .tools { grid-area: tools; }
+  #dataCard { grid-area: data; }
+  .conn { grid-area: conn; }
+  .appset { grid-area: appset; }
+  .simple-hint { grid-area: hint; }
+
+  .label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    color: var(--muted);
+  }
+  .label::before {
+    width: 3px;
+    height: 12px;
+    border-radius: 1px;
+    background: var(--brand);
+    box-shadow: 0 0 10px rgba(124, 196, 255, 0.6);
+  }
+
+  .card {
+    padding: 18px 20px 20px;
+    border-radius: 16px;
+    border-color: var(--line);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0) 42%),
+      var(--g-surface);
+    box-shadow: 0 24px 60px -44px rgba(0, 0, 0, 0.95), var(--sheen);
+  }
+  .card-head { margin-bottom: 12px; min-height: 28px; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 9px;
+    border-color: var(--line-strong);
+    background: var(--g-raised);
+    font-size: 12.5px;
+    font-weight: 600;
+    gap: 8px;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--line-hard);
+    box-shadow: var(--sheen), inset 0 0 0 99px rgba(255, 255, 255, 0.05);
+  }
+  .btn-sm { height: 30px; padding: 0 11px; border-radius: 8px; font-size: 12px; }
+  .btn-xs { border-radius: 7px; }
+  .btn-solid {
+    clip-path: none;
+    border-radius: 9px;
+    background: var(--g-royal);
+    color: #f5faff;
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 30px -18px rgba(47, 107, 255, 0.9);
+  }
+  .btn-solid:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--g-royal-hi);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 16px 34px -16px rgba(47, 107, 255, 0.95);
+  }
+  .btn-primary {
+    background: rgba(124, 196, 255, 0.10);
+    border-color: var(--brand-line);
+    color: var(--brand-text);
+  }
+  .btn-primary:hover:not(:disabled) {
+    border-color: var(--brand);
+    box-shadow: inset 0 0 0 99px rgba(124, 196, 255, 0.08);
+  }
+  .btn-danger { border-radius: 9px; }
+  .btn-ghost { color: var(--muted); }
+
+  /* ---------- Hero: status, then the numbers, as one block ---------- */
+  .health {
+    --c: 0px;
+    clip-path: none;
+    border-radius: 18px;
+    border: 1px solid var(--line-strong);
+    overflow: hidden;
+    background:
+      radial-gradient(640px 280px at 0% 0%, var(--tone-soft), rgba(0, 0, 0, 0) 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 45%),
+      var(--g-surface);
+    box-shadow: 0 30px 70px -48px rgba(0, 0, 0, 0.95), var(--sheen);
+  }
+  #healthPanel:has(+ #tokenPanel:not([hidden])) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-color: var(--line);
+  }
+  .health::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18px;
+    bottom: 18px;
+    width: 2px;
+    border-radius: 0 2px 2px 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), var(--tone), rgba(0, 0, 0, 0));
+    opacity: 0.85;
+  }
+  .health-band {
+    position: absolute;
+    top: 0;
+    left: 22px;
+    right: 22px;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0), var(--tone), rgba(0, 0, 0, 0));
+    box-shadow: none;
+    opacity: 0.75;
+    z-index: 1;
+  }
+  .health-main { padding: 24px 24px 0; gap: 16px; }
+  .health-head { gap: 16px; align-items: flex-start; }
+  .stamp {
+    --c: 0px;
+    width: 54px;
+    height: 54px;
+    border-radius: 13px;
+    clip-path: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 14px 30px -16px var(--tone);
+  }
+  .stamp::before { width: 24px; height: 24px; }
+  .health-kicker {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: var(--tone, var(--brand-text));
+    opacity: 0.9;
+  }
+  .health-title { font-size: clamp(27px, 2.5vw, 40px); letter-spacing: -0.8px; margin-top: 5px; line-height: 1.06; }
+  .health-sub { font-size: 12.5px; margin-top: 6px; max-width: 66ch; line-height: 1.55; }
+  .health-head > .btn-solid { height: 38px; border-radius: 9px; padding: 0 16px; }
+  .facts {
+    gap: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 0;
+    margin-top: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fact {
+    padding: 14px 16px 16px;
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+    min-width: 0;
+  }
+  .fact:first-child { border-left: 0; padding-left: 0; }
+  .fact dt {
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 0.7px;
+    color: var(--dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fact dd { font-size: 14.5px; margin-top: 5px; }
+
+  /* ---------- Token strip (reads as the hero's footer) ---------- */
+  .tk {
+    --c: 0px;
+    clip-path: none;
+    border-radius: 0 0 18px 18px;
+    border: 1px solid var(--line);
+    border-top: 0;
+    margin-top: -14px;
+    background:
+      linear-gradient(180deg, rgba(124, 196, 255, 0.035), rgba(124, 196, 255, 0) 80%),
+      rgba(4, 7, 12, 0.55);
+    box-shadow: none;
+  }
+  .tk-band { display: none; }
+  .tk-main { padding: 14px 24px 15px; gap: 10px; }
+  .tk-head { align-items: baseline; gap: 10px; }
+  .tk-kicker {
+    font-family: var(--sans);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    color: var(--dim);
+  }
+  .tk-sub { font-size: 11.5px; color: var(--dim); }
+  .tk-meta { font-size: 11px; color: var(--dim); }
+  .tk-facts { gap: 0; border-top: 1px solid var(--line); padding-top: 0; margin-top: 2px; }
+  .tk-fact { padding: 9px 14px 0; border-left: 1px solid var(--line); }
+  .tk-fact:first-child { border-left: 0; padding-left: 0; }
+  .tk-fact dt { font-size: 9px; letter-spacing: 1px; color: var(--dim); }
+  .tk-fact dd { font-size: 13px; margin-top: 3px; }
+
+  /* ---------- Action rail: three commands, stacked ---------- */
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+  .action {
+    flex: 1 1 0;
+    min-height: 96px;
+    padding: 0 18px;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    border-radius: 14px;
+    border-color: var(--line);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 55%),
+      var(--g-surface);
+    overflow: hidden;
+  }
+  .action::after {
+    content: "";
+    position: static;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    transform: none;
+    background: currentColor;
+    -webkit-mask: var(--i-arrow) center / contain no-repeat;
+    mask: var(--i-arrow) center / contain no-repeat;
+    color: var(--dim);
+    opacity: 0.9;
+  }
+  .action[data-icon]::before {
+    width: 26px;
+    height: 26px;
+    color: var(--brand);
+    background: var(--brand);
+  }
+  .action .action-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .action .lbl { font-size: 15px; letter-spacing: -0.1px; white-space: normal; overflow: visible; text-overflow: clip; }
+  .action-sub { font-size: 11.5px; margin-top: 0; white-space: normal; overflow: visible; text-overflow: clip; }
+  .action.primary {
+    --c: 0px;
+    clip-path: none;
+    border-radius: 14px;
+    border-color: transparent;
+    background: var(--g-royal);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 22px 44px -26px rgba(47, 107, 255, 0.95);
+  }
+  .action.primary::after { color: rgba(245, 250, 255, 0.75); }
+  .action.primary[data-icon]::before { background: #f5faff; color: #f5faff; }
+  .action.primary .action-sub { color: rgba(245, 250, 255, 0.70); }
+  .action:hover:not(:disabled) {
+    transform: none;
+    border-color: var(--line-hard);
+    box-shadow: var(--sheen), inset 0 0 0 99px rgba(255, 255, 255, 0.03);
+  }
+  .action.primary:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--g-royal-hi);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 24px 48px -24px rgba(47, 107, 255, 1);
+  }
+
+  /* ---------- Turbo ---------- */
+  .tb {
+    --c: 0px;
+    clip-path: none;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(100deg, rgba(124, 196, 255, 0.06), rgba(0, 0, 0, 0) 52%),
+      var(--g-surface);
+    box-shadow: var(--sheen);
+  }
+  .tb-band { width: 2px; background: linear-gradient(180deg, var(--brand), rgba(124, 196, 255, 0.1)); }
+  .tb-main { padding: 15px 20px 14px 18px; }
+  .tb-word { font-family: var(--display); font-size: 17px; letter-spacing: 0.2px; }
+  .tb-new {
+    border-radius: 5px;
+    background: rgba(124, 196, 255, 0.14);
+    border: 1px solid var(--brand-line);
+    color: var(--brand-text);
+  }
+  .tb-desc { font-size: 12px; }
+  .tb-facts { gap: 0; border-top: 1px solid var(--line); padding-top: 0; margin-top: 12px; }
+  .tb-fact { padding: 10px 14px 0; border-left: 1px solid var(--line); }
+  .tb-fact:first-child { border-left: 0; padding-left: 0; }
+  .tb-fact dt { font-size: 9px; letter-spacing: 1px; color: var(--dim); }
+  .tb-fact dd { font-size: 13px; }
+  .tb-fact.big .num { font-size: 24px; }
+  .tb-step b {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border-color: var(--brand-line);
+    background: var(--brand-soft);
+    color: var(--brand-text);
+  }
+
+  /* ---------- Controls ---------- */
+  .ctrl-row { padding: 11px 0; border-top: 1px solid var(--line); }
+  .ctrl-row:first-child { border-top: 0; padding-top: 2px; }
+  .ctrl-title { font-size: 12.5px; color: var(--paper); }
+  .ctrl-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .switch { width: 42px; height: 24px; }
+  .slider {
+    border-radius: 7px;
+    border-color: var(--line-hard);
+    background: rgba(0, 0, 0, 0.4);
+  }
+  .slider::after { border-radius: 5px; background: var(--g-royal); }
+  .slider::before {
+    width: 18px;
+    height: 18px;
+    left: 2px;
+    top: 2px;
+    border-radius: 5px;
+    background-color: #6c7f94;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.08));
+  }
+  .switch input:checked + .slider { border-color: transparent; background: var(--g-royal); }
+  .switch input:checked + .slider::before { transform: translateX(18px); background-color: #f5faff; }
+  .switch input:active + .slider::before { width: 21px; }
+  .switch input:checked:active + .slider::before { transform: translateX(15px); }
+
+  .tag {
+    border-radius: 5px;
+    padding: 2px 7px 1px;
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    line-height: 14px;
+    text-transform: uppercase;
+  }
+  .rec { border-radius: 5px; }
+  .count { border-radius: 5px; }
+
+  /* ---------- Tabs, mode switch, stats ---------- */
+  .tabs { gap: 2px; border-bottom: 1px solid var(--line); }
+  .tab {
+    height: 33px;
+    border-radius: 0;
+    padding: 0 11px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    letter-spacing: 0.2px;
+    text-transform: none;
+    color: var(--dim);
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0);
+  }
+  .tab:hover:not(.active) { color: var(--text); background-color: transparent; }
+  .tab.active {
+    color: var(--paper);
+    background-color: transparent;
+    box-shadow: inset 0 -2px 0 var(--brand);
+  }
+  .tabs > .glider { display: none; }
+  .logs-card .card-head { padding-bottom: 0; border-bottom: 0; align-items: center; }
+  .logs-card .card-head .btn-group { padding-bottom: 0; }
+  .log-box {
+    margin: 12px -20px -20px;
+    border-radius: 0 0 16px 16px;
+    background: rgba(2, 5, 9, 0.72);
+    font-size: 11px;
+    color: #b9cadc;
+    padding: 14px 20px 16px;
+  }
+
+  .mode-tabs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px;
+    border-radius: 11px;
+    background: rgba(0, 0, 0, 0.32);
+    border-color: var(--line);
+  }
+  .mode-tab {
+    height: 38px;
+    border-radius: 8px;
+    font-size: 11.5px;
+  }
+  .mode-tab:hover:not(.active) { background-color: rgba(124, 196, 255, 0.04); }
+  .mode-tab.active { color: var(--brand-hi); }
+  .mode-tabs > .glider {
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(124, 196, 255, 0.16), rgba(124, 196, 255, 0.06));
+    box-shadow: inset 0 0 0 1px var(--brand-line);
+  }
+  .mode-tab.active::before { background-color: var(--brand); }
+
+  .stats {
+    gap: 0;
+    margin-top: 14px;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    overflow: visible;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  }
+  .stat {
+    padding: 12px 14px 2px;
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+  }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat.clickable:hover { box-shadow: none; background: rgba(124, 196, 255, 0.04); }
+  .stat-label { font-family: var(--sans); font-size: 9px; letter-spacing: 1px; }
+  .stat-value { font-size: 12.5px; margin-top: 5px; }
+
+  select.edge-select, .input-sm, .select-sm { border-radius: 8px; }
+  select.edge-select:focus, .input-sm:focus, .select-sm:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(124, 196, 255, 0.14);
+  }
+
+  /* ---------- Footer ---------- */
+  .inspector {
+    height: 38px;
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--g-bar);
+    backdrop-filter: blur(18px);
+  }
+  .insp-title { font-size: 11px; }
+  .insp-credit { font-size: 10.5px; }
+  .credit-link:hover { color: var(--brand-text); }
+
+  /* ---------- Dialogs, toasts, notices ---------- */
+  .modal-backdrop { background: rgba(2, 4, 8, 0.78); backdrop-filter: blur(10px); }
+  .modal {
+    border-radius: 16px;
+    border: 1px solid var(--line-strong);
+    border-top: 1px solid var(--line-strong);
+    padding: 22px 24px 20px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 45%),
+      linear-gradient(180deg, #0d141d 0%, #070b11 100%);
+    box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .modal.danger { border-top-color: var(--bad); }
+  .modal.notice-modal { border-top-color: var(--brand); }
+  .modal h3 { font-size: 19px; letter-spacing: -0.3px; }
+  .modal p { font-size: 12.5px; }
+  .modal-actions .btn { border-radius: 9px; }
+
+  .toast {
+    border-radius: 11px;
+    background: linear-gradient(180deg, #101a26 0%, #0a1119 100%);
+    border-color: var(--line-strong);
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.92);
+  }
+  .updbar {
+    border-radius: 12px;
+    border-left: 0;
+    border: 1px solid var(--brand-line);
+    background:
+      linear-gradient(90deg, rgba(124, 196, 255, 0.09), rgba(124, 196, 255, 0.02) 55%),
+      var(--g-surface);
+  }
+  .nb { border-radius: 11px; }
+
+  /* ---------- Administrator alert ---------- */
+  .admin-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 13px 13px 17px;
+    border: 1px solid rgba(124, 196, 255, 0.40);
+    border-radius: 13px;
+    background:
+      linear-gradient(100deg, rgba(47, 107, 255, 0.30), rgba(20, 71, 214, 0.10) 62%),
+      var(--g-surface);
+    box-shadow: 0 22px 48px -34px rgba(47, 107, 255, 0.85), var(--sheen);
+    overflow: hidden;
+  }
+  .admin-banner[hidden] { display: none !important; }
+  .admin-banner::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--brand-hi), rgba(124, 196, 255, 0.15));
+  }
+  .ab-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid rgba(245, 250, 255, 0.22);
+    background: rgba(245, 250, 255, 0.10);
+    color: #f5faff;
+  }
+  .ab-icon::before { width: 18px; height: 18px; }
+  .ab-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .ab-text strong { font-size: 12.5px; color: var(--paper); }
+  .ab-text span { font-size: 11.5px; line-height: 1.45; color: #c3d6ea; }
+  .admin-banner .btn-solid {
+    background: #f5faff;
+    color: #071021;
+    box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.8);
+  }
+  .admin-banner .btn-solid:hover:not(:disabled) {
+    background: #ffffff;
+    box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.85);
+  }
+  .ab-x {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #b7cbe0;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .ab-x:hover { background: rgba(245, 250, 255, 0.12); color: #ffffff; }
+
+  /* ---------- Onboarding ---------- */
+  .onboard-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 12000;
+    display: none;
+    place-items: center;
+    padding: 24px;
+    background: rgba(2, 4, 8, 0.80);
+    backdrop-filter: blur(16px) saturate(130%);
+  }
+  .onboard-backdrop.show { display: grid; animation: backdropIn 240ms var(--ease-out); }
+  .onboard-backdrop.closing { animation: backdropOut 170ms var(--ease-in) forwards; }
+  .onboard-backdrop.closing .onboard-card { animation: modalDrop 170ms var(--ease-in) forwards; }
+
+  .onboard-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 288px minmax(0, 1fr);
+    width: min(900px, 94vw);
+    max-height: 88vh;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(180deg, #0b1119 0%, #05080d 100%);
+    box-shadow: 0 50px 130px -30px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    animation: obIn 420ms var(--ease-land) both;
+  }
+  @keyframes obIn {
+    from { opacity: 0; transform: translateY(22px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .ob-rail {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px 20px 20px;
+    border-right: 1px solid var(--line);
+    background:
+      radial-gradient(420px 300px at 0% 0%, rgba(47, 107, 255, 0.34), rgba(47, 107, 255, 0) 68%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0) 45%),
+      #070b12;
+    overflow: hidden;
+  }
+  .ob-rail::after {
+    content: "";
+    position: absolute;
+    right: -140px;
+    bottom: -150px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 196, 255, 0.14), rgba(124, 196, 255, 0) 70%);
+    pointer-events: none;
+  }
+  .ob-rail-brand { display: flex; align-items: center; gap: 10px; }
+  .ob-rail-brand .logo { width: 30px; height: 30px; border-radius: 7px; }
+  .ob-rail-brand .wordmark { font-size: 17px; }
+  .ob-rail-kicker {
+    font-family: var(--sans);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--brand-text);
+  }
+  .ob-rail-title {
+    margin-top: 7px;
+    font-family: var(--display);
+    font-size: 20px;
+    line-height: 1.18;
+    letter-spacing: -0.3px;
+    color: var(--paper);
+  }
+  .ob-rail-steps { list-style: none; display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; position: relative; z-index: 1; }
+  .ob-rail-step {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    color: var(--dim);
+    font-size: 12px;
+    transition: background-color var(--t) var(--ease-out), color var(--t) var(--ease-out), box-shadow var(--t) var(--ease-out);
+  }
+  .ob-rail-step span { font-family: var(--mono); font-size: 9.5px; color: var(--dim); transition: color var(--t) var(--ease-out); }
+  .ob-rail-step b { font-weight: 600; }
+  .ob-rail-step.done { color: var(--muted); }
+  .ob-rail-step.done span { color: var(--brand); }
+  .ob-rail-step.active {
+    color: var(--paper);
+    background: rgba(124, 196, 255, 0.09);
+    box-shadow: inset 0 0 0 1px var(--brand-line);
+  }
+  .ob-rail-step.active span { color: var(--brand); }
+  .ob-rail-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10.5px;
+    color: var(--dim);
+    position: relative;
+    z-index: 1;
+  }
+  .ob-live {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 0 4px rgba(124, 196, 255, 0.12);
+    animation: obLive 2.4s var(--ease-in-out) infinite;
+  }
+  @keyframes obLive { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .ob-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 22px 28px 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .ob-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .ob-kicker {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--brand-text);
+  }
+  .ob-skip {
+    border: 0;
+    background: none;
+    padding: 5px 8px;
+    border-radius: 7px;
+    color: var(--dim);
+    font: 600 11.5px var(--sans);
+    cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+  }
+  .ob-skip:hover { background: rgba(124, 196, 255, 0.07); color: var(--text); }
+
+  .ob-steps { flex: 1; display: grid; padding: 22px 0 8px; }
+  .ob-step { display: none; grid-area: 1 / 1; min-width: 0; }
+  .ob-step.active { display: block; animation: obStepIn 320ms var(--ease-out) both; }
+  @keyframes obStepIn {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: none; }
+  }
+  .ob-hero-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+    border-radius: 13px;
+    border: 1px solid var(--brand-line);
+    background: linear-gradient(160deg, rgba(47, 107, 255, 0.45), rgba(20, 71, 214, 0.10));
+    color: #f5faff;
+    box-shadow: 0 16px 34px -18px rgba(47, 107, 255, 0.9);
+  }
+  .ob-hero-icon::before { width: 24px; height: 24px; }
+  .ob-hero-icon.warn {
+    border-color: rgba(124, 196, 255, 0.45);
+    background: linear-gradient(160deg, rgba(124, 196, 255, 0.22), rgba(47, 107, 255, 0.10));
+    color: var(--brand-hi);
+    box-shadow: 0 16px 34px -18px rgba(124, 196, 255, 0.7);
+  }
+  .ob-hero-icon.ok {
+    border-color: rgba(124, 196, 255, 0.45);
+    background: linear-gradient(160deg, rgba(124, 196, 255, 0.22), rgba(47, 107, 255, 0.10));
+    color: var(--brand-hi);
+    box-shadow: 0 16px 34px -18px rgba(124, 196, 255, 0.7);
+  }
+  .ob-main h2 {
+    margin: 0 0 9px;
+    font-family: var(--display);
+    font-size: 27px;
+    line-height: 1.1;
+    letter-spacing: -0.6px;
+    color: var(--paper);
+  }
+  .ob-lead { margin: 0; max-width: 58ch; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+  .ob-feats { display: grid; gap: 7px; margin-top: 18px; }
+  .ob-feat {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .ob-feat-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    border: 1px solid var(--brand-line);
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+  .ob-feat-icon::before { width: 15px; height: 15px; }
+  .ob-feat b { display: block; font-size: 12px; color: var(--paper); }
+  .ob-feat span:not(.ob-feat-icon) { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+
+  .ob-flow { display: flex; flex-direction: column; gap: 7px; margin-top: 18px; }
+  .ob-flow-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .ob-flow-row > span {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    border: 1px solid var(--brand-line);
+    background: var(--brand-soft);
+    color: var(--brand-text);
+    font: 700 11px var(--display);
+  }
+  .ob-flow-row b { display: block; font-size: 12px; color: var(--paper); }
+  .ob-flow-row em { display: block; margin-top: 2px; font-style: normal; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+
+  .ob-admin-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 13px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(47, 107, 255, 0.10), rgba(0, 0, 0, 0) 70%), rgba(255, 255, 255, 0.02);
+  }
+  .ob-admin-state { display: flex; align-items: flex-start; gap: 11px; }
+  .ob-status {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--dim);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.04);
+  }
+  .ob-status.warn { background: var(--warn); box-shadow: 0 0 0 4px var(--warn-soft); }
+  .ob-status.ok { background: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+  .ob-admin-state b { display: block; font-size: 12.5px; color: var(--paper); }
+  .ob-admin-state span:not(.ob-status) { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+  #obAdminBtn { align-self: flex-start; }
+  #obAdminBtn[hidden] { display: none !important; }
+
+  .ob-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 13px;
+    padding: 10px 12px;
+    border: 1px solid var(--info-line);
+    border-radius: 9px;
+    background: var(--info-soft);
+    color: var(--info-text);
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  .ob-note [data-icon] { flex-shrink: 0; margin-top: 1px; color: var(--info); display: inline-flex; }
+  .ob-note [data-icon]::before { width: 14px; height: 14px; }
+
+  .ob-checks { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 18px 0 0; padding: 0; }
+  .ob-checks li { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; line-height: 1.45; color: var(--text); }
+  .ob-checks [data-icon] { flex-shrink: 0; margin-top: 1px; color: var(--brand); display: inline-flex; }
+  .ob-checks [data-icon]::before { width: 15px; height: 15px; }
+
+  .ob-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+    margin-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+  .ob-pips { display: flex; gap: 5px; }
+  .ob-pip {
+    width: 18px;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    transition: width var(--t) var(--ease-out), background-color var(--t) var(--ease-out);
+  }
+  .ob-pip.done { background: rgba(124, 196, 255, 0.35); }
+  .ob-pip.active { width: 32px; background: linear-gradient(90deg, var(--brand), var(--royal-hi)); }
+  .ob-btns { display: flex; align-items: center; gap: 8px; }
+  #obBack[hidden] { display: none !important; }
+  #obNext { min-width: 112px; }
+
+  [data-icon="info"] { --icon: var(--i-info); }
+
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: minmax(0, 1fr) 268px; }
+    .action { padding: 0 14px; gap: 11px; }
+    .action .lbl { font-size: 14px; }
+    .action[data-icon]::before { width: 22px; height: 22px; }
+    .fact { padding: 12px 12px 14px; }
+    .fact dd { font-size: 13.5px; }
+  }
+  @media (max-width: 860px) {
+    .onboard-card { grid-template-columns: minmax(0, 1fr); }
+    .ob-rail { display: none; }
+    .ob-main { padding: 20px 18px; }
+    .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "notice" "admin" "legacy" "update" "health" "tokens" "radar" "actions" "turbo" "duo" "tools" "data" "conn" "appset" "hint"; }
+    .actions { flex-direction: row; }
+    .action { flex: 1 1 0; min-height: 84px; }
+    .admin-banner { flex-wrap: wrap; }
+    .ab-text { flex-basis: calc(100% - 52px); }
+    .admin-banner .btn { margin-left: 52px; }
+  }
+  @media (max-height: 740px) {
+    .onboard-card { max-height: 94vh; }
+    .ob-main { padding-top: 16px; }
+    .ob-steps { padding-top: 12px; }
+    .ob-hero-icon { width: 42px; height: 42px; margin-bottom: 11px; border-radius: 11px; }
+    .ob-hero-icon::before { width: 20px; height: 20px; }
+    .ob-main h2 { font-size: 22px; }
+    .ob-feats, .ob-flow, .ob-checks { margin-top: 12px; }
+    .ob-feat, .ob-flow-row { padding: 8px 10px; }
+    .ob-actions { padding-top: 11px; }
+    .health-main { padding-top: 18px; }
+    .health-title { font-size: 28px; }
+  }
+  /* The legacy sheet switches Advanced to its own two-column map at 1480px. Those selectors
+     are more specific than the block above, so the frost layout has to state itself again. */
+  @media (min-width: 1480px) {
+    body[data-view="advanced"] .layout,
+    body[data-view="simple"] .layout {
+      max-width: none;
+      grid-template-columns: minmax(0, 1fr) clamp(272px, 22vw, 368px);
+      grid-template-areas:
+        "notice notice"
+        "admin admin"
+        "legacy legacy"
+        "update update"
+        "health actions"
+        "tokens actions"
+        "radar actions"
+        "turbo turbo"
+        "duo duo"
+        "tools tools"
+        "data data"
+        "conn conn"
+        "appset appset"
+        "hint hint";
+      grid-template-rows: none;
+    }
+    body[data-view="advanced"] #healthPanel { grid-area: health; }
+    body[data-view="advanced"] #tokenPanel { grid-area: tokens; }
+    body[data-view="advanced"] .actions { grid-area: actions; }
+    body[data-view="advanced"] #turboPanel { grid-area: turbo; }
+    body[data-view="advanced"] .duo {
+      grid-area: duo;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-rows: auto;
+    }
+    body[data-view="advanced"] .conn { grid-area: conn; }
+    body[data-view="advanced"] .tools { grid-area: tools; align-self: stretch; }
+    body[data-view="advanced"] .appset { grid-area: appset; align-self: stretch; }
+  }
+
+  /* ---------- Limit radar: today's free answers and the reset clock ---------- */
+  .radar {
+    display: flex;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+      radial-gradient(520px 180px at 0% 0%, rgba(20, 71, 214, 0.20), rgba(20, 71, 214, 0) 70%),
+      linear-gradient(180deg, rgba(124, 196, 255, 0.035), rgba(124, 196, 255, 0) 75%),
+      rgba(4, 7, 12, 0.55);
+  }
+  .radar[hidden] { display: none !important; }
+  .radar-main { flex: 1; min-width: 0; padding: 15px 22px 13px; display: grid; gap: 11px; }
+  .radar-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+  .radar-kicker {
+    font-family: var(--sans);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--brand-text);
+  }
+  .radar-title { margin-top: 5px; font-family: var(--display); font-size: 15px; color: var(--muted); }
+  .radar-title b {
+    font-size: 27px;
+    font-weight: 600;
+    color: var(--paper);
+    letter-spacing: -0.6px;
+    margin-right: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .radar-reset { text-align: right; font-size: 10.5px; line-height: 1.45; color: var(--dim); max-width: 190px; }
+  .radar-reset b {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--brand-hi);
+    font-variant-numeric: tabular-nums;
+  }
+  .radar-facts {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .radar-facts > div { min-width: 0; padding: 9px 13px 0; border-left: 1px solid var(--line); }
+  .radar-facts > div:first-child { border-left: 0; padding-left: 0; }
+  .radar-facts dt {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .radar-facts dd {
+    margin: 3px 0 0;
+    font-family: var(--display);
+    font-size: 14px;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- Your data: restore points + chat export ---------- */
+  .data-card .card-head { align-items: flex-start; gap: 12px; }
+  .data-card .card-head .btn-group { flex-wrap: wrap; justify-content: flex-end; }
+  .rp-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .rp-row { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .rp-row:first-child { border-top: 0; padding-top: 0; }
+  .rp-main { flex: 1; min-width: 0; }
+  .rp-title { font-size: 12.5px; font-weight: 600; color: var(--paper); }
+  .rp-sub { margin-top: 2px; font-size: 11px; color: var(--dim); }
+  .rp-empty { padding: 2px 0 4px; font-size: 12px; color: var(--muted); }
+  .data-card .panel-note { margin: 12px 0 0; }
+
+  @media (max-width: 1080px) {
+    .radar-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 8px; }
+    .radar-facts > div:nth-child(4) { border-left: 0; padding-left: 0; }
+  }
+  @media (max-width: 860px) {
+    .radar-head { flex-direction: column; gap: 8px; }
+    .radar-reset { text-align: left; max-width: none; }
+    .radar-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .radar-facts > div:nth-child(3),
+    .radar-facts > div:nth-child(5) { border-left: 0; padding-left: 0; }
+    .data-card .card-head { flex-direction: column; }
+    .data-card .card-head .btn-group { justify-content: flex-start; }
+  }
+
 </style>
 </head>
 <body data-view="simple">
@@ -1887,12 +2998,12 @@
   <header class="topbar">
     <div class="brand" data-tip="brand">
       <svg class="logo" viewBox="0 0 100 100" aria-label="infcode">
-        <path d="M8 1 L92 1 L99 8 L99 92 L92 99 L8 99 L1 92 L1 8 Z" fill="#3b82f6"/>
-        <rect x="22" y="17" width="15" height="66" fill="#1f2125"/>
-        <path d="M41 41.5 H51 Q68.5 41.5 68.5 59 V83" fill="none" stroke="#1f2125" stroke-width="15"/>
+        <rect x="1" y="1" width="98" height="98" rx="22" fill="#1447d6"/>
+        <rect x="22" y="27" width="14" height="46" fill="#ffffff"/>
+        <path d="M80 33 A20 20 0 1 0 80 67" fill="none" stroke="#ffffff" stroke-width="13"/>
       </svg>
-      <div class="wordmark"><span>open</span><b>hop</b></div>
-      <button id="appVersion" class="ver" data-tip="checkUpdate">v3.1.1</button>
+      <div class="wordmark"><span>inf</span><b>code</b></div>
+      <button id="appVersion" class="ver" data-tip="checkUpdate">v1.0.0</button>
     </div>
     <div class="top-spacer"></div>
     <div class="top-right">
@@ -1904,7 +3015,6 @@
       <div class="view-switch" role="group" data-tip="view">
         <button id="viewSimple" data-set-view="simple" data-i18n="view.simple">Simple</button>
         <button id="viewAdvanced" data-set-view="advanced" data-i18n="view.advanced">Advanced</button>
-        <button id="viewRanking" data-set-view="ranking" data-i18n="view.ranking">Ranking</button>
       </div>
       <button id="btnRefresh" class="btn btn-sm btn-ghost btn-icon" data-icon="rotate" data-tip="refresh" data-i18n-title="refresh"></button>
     </div>
@@ -1925,6 +3035,28 @@
     <div class="layout">
 
       <div id="noticeList" class="notice-list" aria-live="polite"></div>
+
+      <!-- Administrator alert: only shown when Windows did not start infcode elevated -->
+      <div id="adminBanner" class="admin-banner" hidden>
+        <span class="ab-icon" data-icon="shield"></span>
+        <div class="ab-text">
+          <strong data-i18n="admin.title">Run infcode as administrator</strong>
+          <span data-i18n="admin.body">Windows is holding back the leak blocker and some repairs. Restart once with permission and infcode can finish setting itself up.</span>
+        </div>
+        <button id="btnAdminRestart" class="btn btn-sm btn-solid" data-icon="lock" data-i18n="admin.restart">Restart as administrator</button>
+        <button id="btnAdminDismiss" class="ab-x" data-i18n-title="admin.dismiss">&#215;</button>
+      </div>
+
+      <!-- openhop switch: only shown when an openhop install is found and not switched yet -->
+      <div id="legacyBanner" class="admin-banner legacy-banner" data-tip="legacy" hidden>
+        <span class="ab-icon" data-icon="download"></span>
+        <div class="ab-text">
+          <strong data-i18n="legacy.title">openhop found on this PC</strong>
+          <span data-i18n="legacy.body">Switch to infcode in one click. Your settings come over, openhop's background parts stop, and the openhop folder stays where it is.</span>
+        </div>
+        <button id="btnLegacySwitch" class="btn btn-sm btn-solid" data-icon="arrow" data-i18n="legacy.switch">Switch to infcode</button>
+        <button id="btnLegacyDismiss" class="ab-x" data-i18n-title="legacy.dismiss">&#215;</button>
+      </div>
 
       <div id="updateBar" class="updbar" hidden data-tip="updateBar">
         <div class="updbar-text">
@@ -1985,7 +3117,30 @@
         </div>
       </section>
 
-      <!-- 3. Main actions -->
+      <!-- 3. Limit radar: what OpenCode's free tier did today and when it resets -->
+      <section id="radarPanel" class="radar" data-tip="radar" hidden>
+        <div class="radar-main">
+          <div class="radar-head">
+            <div>
+              <div class="radar-kicker" data-i18n="radar.kicker">Today</div>
+              <div class="radar-title"><b id="radarMessages">0</b><span data-i18n="radar.answers">free answers</span></div>
+            </div>
+            <div class="radar-reset">
+              <span data-i18n="radar.reset">Free messages come back in</span>
+              <b id="radarReset">—</b>
+            </div>
+          </div>
+          <dl class="radar-facts">
+            <div><dt data-i18n="radar.chats">Chats</dt><dd id="radarChats">—</dd></div>
+            <div><dt data-i18n="radar.ips">New addresses</dt><dd id="radarIps">—</dd></div>
+            <div><dt data-i18n="radar.limits">Limits handled</dt><dd id="radarLimits">—</dd></div>
+            <div><dt data-i18n="radar.continues">Continues sent</dt><dd id="radarContinues">—</dd></div>
+            <div><dt data-i18n="radar.tokens">Tokens today</dt><dd id="radarTokens">—</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 4. Main actions -->
       <section class="actions">
         <button id="btnLaunchDesktop" class="action primary" data-icon="monitor" data-tip="launchDesktop">
           <span class="action-text"><span class="lbl" data-i18n="act.desktop">Launch OpenCode Desktop</span><span class="action-sub" data-i18n="act.desktopSub">Opens the app, already protected</span></span>
@@ -2286,7 +3441,24 @@
         </div>
       </section>
 
-      <!-- 7. The infcode app itself: tray, notifications, startup (advanced) -->
+      <!-- 7. Your data: restore points and a plain Markdown copy of every chat (advanced) -->
+      <section id="dataCard" class="card data-card" data-view="advanced">
+        <div class="card-head">
+          <div class="head-left">
+            <h2 class="label" data-i18n="sec.data">Your data</h2>
+            <span id="restoreTag" class="tag" data-tip="restoreTag">…</span>
+          </div>
+          <div class="btn-group">
+            <button id="btnCreateRestore" class="btn btn-sm btn-primary" data-icon="download" data-tip="createRestore" data-i18n="data.create">Save a restore point</button>
+            <button id="btnOpenRestore" class="btn btn-xs btn-ghost" data-icon="folder" data-i18n="data.open">Open folder</button>
+            <button id="btnExportChats" class="btn btn-sm" data-icon="clipboard" data-tip="exportChats" data-i18n="data.export">Export chats</button>
+          </div>
+        </div>
+        <div id="restoreList" class="rp-list"></div>
+        <p class="panel-note" data-i18n="data.note">A restore point copies OpenCode's chats and infcode's settings. Restoring asks you to close OpenCode first and saves the current state before it changes anything.</p>
+      </section>
+
+      <!-- 8. The infcode app itself: tray, notifications, startup (advanced) -->
       <section class="card appset" data-view="advanced">
         <div class="card-head">
           <div class="head-left">
@@ -2294,6 +3466,7 @@
             <span id="trayTag" class="tag" data-tip="trayTag">…</span>
           </div>
           <div class="btn-group">
+            <button id="btnShowTour" class="btn btn-xs btn-ghost" data-icon="sparkle" data-tip="showTour" data-i18n="app.showTour">Welcome tour</button>
             <button id="btnCheckUpdate" class="btn btn-xs" data-icon="arrow" data-tip="checkUpdate" data-i18n="btn.checkUpdate">Check for updates</button>
             <button id="btnTestNotify" class="btn btn-xs" data-icon="sparkle" data-tip="testNotify" data-i18n="btn.testNotify">Test notification</button>
             <button id="btnOpenLogs" class="btn btn-xs" data-icon="folder" data-tip="openLogs" data-i18n="btn.openLogs">Open logs folder</button>
@@ -2399,107 +3572,6 @@
 
     </div>
 
-    <!-- Ranking (opt-in; src/rank.py). Every text from the server goes in with textContent. -->
-    <div id="rankView" class="rk">
-      <section id="rkJoin" class="rk-card rk-join" hidden>
-        <div class="rk-band"></div>
-        <div class="rk-body">
-          <div class="rk-kicker" data-i18n="rk.kicker">Ranking</div>
-          <h2 class="rk-title" data-i18n="rk.joinTitle">See who gets the most out of infcode</h2>
-          <p class="rk-text" data-i18n="rk.joinText">Join with a nickname and infcode adds your OpenCode tokens and new IPs to a weekly ranking. Only inside the app, never on a website.</p>
-          <div class="rk-share">
-            <div><b data-i18n="rk.sendsT">What is sent</b><span data-i18n="rk.sends">Your nickname, and per message: the time, the model and the token counts. Plus how many new IPs you got.</span></div>
-            <div><b data-i18n="rk.neverT">Never sent</b><span data-i18n="rk.never">Your chats, titles, projects, folders, your IP or your PC's name.</span></div>
-          </div>
-          <div class="rk-form">
-            <span class="rk-at">@</span>
-            <input id="rkHandle" class="input-sm rk-input" maxlength="20" spellcheck="false" autocomplete="off" data-i18n-ph="rk.handlePh" placeholder="nickname">
-            <button id="rkJoinBtn" class="btn btn-sm btn-primary" data-i18n="rk.join">Join the ranking</button>
-          </div>
-          <div class="rk-form rk-form-alt">
-            <span class="rk-alt" data-i18n="rk.haveCode">Already in on another PC?</span>
-            <input id="rkCode" class="input-sm rk-input rk-code-in" maxlength="7" spellcheck="false" autocomplete="off" data-i18n-ph="rk.codePh" placeholder="6-letter code">
-            <button id="rkClaimBtn" class="btn btn-sm" data-i18n="rk.claim">Link this PC</button>
-          </div>
-          <div id="rkJoinErr" class="rk-err"></div>
-        </div>
-      </section>
-
-      <section id="rkMe" class="rk-card rk-me" hidden>
-        <div class="rk-band"></div>
-        <div class="rk-body">
-          <div class="rk-me-head">
-            <div class="rk-me-id">
-              <div class="rk-kicker" data-i18n="rk.you">You in the ranking</div>
-              <div class="rk-me-name"><span id="rkMyHandle"></span><span id="rkReview" class="tag warn" data-i18n="rk.review" hidden>In review</span><span id="rkPaused" class="tag" data-i18n="rk.pausedTag" hidden>Paused</span></div>
-              <div id="rkSyncLine" class="rk-sub"></div>
-            </div>
-            <div class="rk-me-actions">
-              <button id="rkSyncBtn" class="btn btn-sm" data-icon="rotate" data-i18n="rk.syncNow">Upload now</button>
-              <button id="rkLinkBtn" class="btn btn-sm" data-i18n="rk.link">Link another PC</button>
-              <button id="rkMoreBtn" class="btn btn-sm btn-ghost" data-i18n="rk.more">Settings</button>
-            </div>
-          </div>
-          <div id="rkReviewNote" class="panel-note warn" hidden><span data-i18n="rk.reviewNote">Your numbers are far ahead of everyone else, so the infcode team checks them before others can see you. You still see your own place.</span></div>
-          <div id="rkLinkBox" class="rk-linkbox" hidden>
-            <div><span data-i18n="rk.linkHow">On the other PC: Ranking → "Already in on another PC?" and type this code:</span></div>
-            <div class="rk-codebox"><span id="rkLinkCode" class="rk-code"></span><span id="rkLinkLeft" class="rk-sub"></span></div>
-          </div>
-          <div id="rkSettings" class="rk-settings" hidden>
-            <div class="rk-form">
-              <span class="rk-at">@</span>
-              <input id="rkRename" class="input-sm rk-input" maxlength="20" spellcheck="false" autocomplete="off" data-i18n-ph="rk.handlePh" placeholder="nickname">
-              <button id="rkRenameBtn" class="btn btn-sm" data-i18n="rk.rename">Change nickname</button>
-              <span id="rkRenameHint" class="rk-sub"></span>
-            </div>
-            <div class="rk-devs-title" data-i18n="rk.devices">Your PCs</div>
-            <div id="rkDevices" class="rk-devs"></div>
-            <div class="rk-form">
-              <button id="rkPauseBtn" class="btn btn-sm"></button>
-              <button id="rkLeaveBtn" class="btn btn-sm btn-danger" data-i18n="rk.leave">Leave and delete my data</button>
-            </div>
-          </div>
-          <div id="rkMeErr" class="rk-err"></div>
-        </div>
-      </section>
-
-      <div class="rk-grid">
-        <section class="rk-card rk-board">
-          <div class="rk-body">
-            <div class="rk-board-head">
-              <div class="rk-seg" id="rkKinds">
-                <button data-kind="nocache" data-i18n="rk.kNoCache">Tokens</button>
-                <button data-kind="cache" data-i18n="rk.kCache">With cache</button>
-                <button data-kind="ips" data-i18n="rk.kIps">New IPs</button>
-              </div>
-              <div class="rk-seg" id="rkPeriods">
-                <button data-period="week" data-i18n="rk.pWeek">This week</button>
-                <button data-period="all" data-i18n="rk.pAll">All time</button>
-              </div>
-            </div>
-            <div id="rkKindHint" class="rk-sub"></div>
-            <ol id="rkRows" class="rk-rows"></ol>
-            <div id="rkBoardNote" class="rk-sub rk-board-note"></div>
-          </div>
-        </section>
-
-        <div class="rk-side">
-          <section class="rk-card rk-fun">
-            <div class="rk-body">
-              <div class="rk-kicker" data-i18n="rk.funT">Your numbers</div>
-              <div class="rk-sub" data-i18n="rk.funSub">Worked out on this PC from your OpenCode history. Not uploaded.</div>
-              <dl id="rkFun" class="rk-facts"></dl>
-            </div>
-          </section>
-          <section class="rk-card rk-comm">
-            <div class="rk-body">
-              <div id="rkCommT" class="rk-kicker" data-i18n="rk.commT">Everyone this week</div>
-              <dl id="rkComm" class="rk-facts"></dl>
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
   </main>
 
   <!-- Footer: hover guide + credits -->
@@ -2600,6 +3672,104 @@
     </div>
   </div>
 
+  <!-- First-run tour: four steps, shown once and re-openable from Settings -->
+  <div id="onboardBg" class="onboard-backdrop" role="dialog" aria-modal="true" aria-labelledby="obTitle1">
+    <div class="onboard-card" id="onboardCard" data-step="0">
+      <aside class="ob-rail">
+        <div class="ob-rail-brand">
+          <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="1" y="1" width="98" height="98" rx="22" fill="#1447d6"/>
+            <rect x="22" y="27" width="14" height="46" fill="#ffffff"/>
+            <path d="M80 33 A20 20 0 1 0 80 67" fill="none" stroke="#ffffff" stroke-width="13"/>
+          </svg>
+          <div class="wordmark"><span>inf</span><b>code</b></div>
+        </div>
+        <div class="ob-rail-copy">
+          <div class="ob-rail-kicker" data-i18n="ob.railKicker">Quick start</div>
+          <div class="ob-rail-title" data-i18n="ob.railTitle">Your OpenCode, kept running.</div>
+        </div>
+        <ol class="ob-rail-steps">
+          <li class="ob-rail-step active" data-ob-dot="0"><span>01</span><b data-i18n="ob.step1">Welcome</b></li>
+          <li class="ob-rail-step" data-ob-dot="1"><span>02</span><b data-i18n="ob.step2">How it works</b></li>
+          <li class="ob-rail-step" data-ob-dot="2"><span>03</span><b data-i18n="ob.step3">Permissions</b></li>
+          <li class="ob-rail-step" data-ob-dot="3"><span>04</span><b data-i18n="ob.step4">Ready</b></li>
+        </ol>
+        <div class="ob-rail-foot"><span class="ob-live"></span><span data-i18n="ob.railFoot">Runs quietly in the tray</span></div>
+      </aside>
+
+      <div class="ob-main">
+        <div class="ob-topline">
+          <span id="obStepLabel" class="ob-kicker">Step 1 of 4</span>
+          <button id="obSkip" class="ob-skip" data-i18n="ob.skip">Skip tour</button>
+        </div>
+
+        <div class="ob-steps">
+          <section class="ob-step active" data-ob-step="0">
+            <span class="ob-hero-icon" data-icon="hop"></span>
+            <h2 id="obTitle1" data-i18n="ob.welcomeTitle">Welcome to infcode</h2>
+            <p class="ob-lead" data-i18n="ob.welcomeBody">infcode keeps OpenCode working when you hit the free limit. It gets a fresh address, tells your chat to continue, and stays out of the way.</p>
+            <div class="ob-feats">
+              <div class="ob-feat"><span class="ob-feat-icon" data-icon="zap"></span><div><b data-i18n="ob.f1t">Fresh IP at the limit</b><span data-i18n="ob.f1b">A new address in about 12 seconds, without losing the chat.</span></div></div>
+              <div class="ob-feat"><span class="ob-feat-icon" data-icon="arrow"></span><div><b data-i18n="ob.f2t">Continues by itself</b><span data-i18n="ob.f2b">Types 'continue' for you and keeps the same project.</span></div></div>
+              <div class="ob-feat"><span class="ob-feat-icon" data-icon="shield"></span><div><b data-i18n="ob.f3t">Quiet in the background</b><span data-i18n="ob.f3b">Lives in the tray. Close the window and protection keeps running.</span></div></div>
+            </div>
+          </section>
+
+          <section class="ob-step" data-ob-step="1">
+            <span class="ob-hero-icon" data-icon="rotate"></span>
+            <h2 id="obTitle2" data-i18n="ob.howTitle">Three moves, on repeat</h2>
+            <p class="ob-lead" data-i18n="ob.howBody">You don't have to press anything. When OpenCode hits the limit, infcode handles the next step.</p>
+            <div class="ob-flow">
+              <div class="ob-flow-row"><span>1</span><div><b data-i18n="ob.h1t">It notices the limit</b><em data-i18n="ob.h1b">The free messages on this address are used up.</em></div></div>
+              <div class="ob-flow-row"><span>2</span><div><b data-i18n="ob.h2t">It changes the address</b><em data-i18n="ob.h2b">WARP first, Tor or your own proxy if you chose them.</em></div></div>
+              <div class="ob-flow-row"><span>3</span><div><b data-i18n="ob.h3t">It resumes your work</b><em data-i18n="ob.h3b">Your chat continues where it stopped, with its context.</em></div></div>
+            </div>
+            <div class="ob-note"><span data-icon="info"></span><span data-i18n="ob.howNote">Every change is logged in Advanced → Activity, with the time and the new address.</span></div>
+          </section>
+
+          <section class="ob-step" data-ob-step="2">
+            <span class="ob-hero-icon warn" data-icon="shield"></span>
+            <h2 id="obTitle3" data-i18n="ob.adminTitle">One permission, then it can finish</h2>
+            <p class="ob-lead" data-i18n="ob.adminBody">Windows needs your approval for the leak blocker, the startup task, and some repairs. It is a one-time prompt.</p>
+            <div class="ob-admin-card">
+              <div class="ob-admin-state">
+                <span id="obAdminDot" class="ob-status"></span>
+                <div>
+                  <b id="obAdminState" data-i18n="ob.adminChecking">Checking permission…</b>
+                  <span data-i18n="ob.adminNote">You can use infcode without it. The leak blocker and some repairs stay limited until you restart.</span>
+                </div>
+              </div>
+              <button id="obAdminBtn" class="btn btn-sm btn-primary" data-icon="lock" data-i18n="ob.adminNow" hidden>Restart as administrator</button>
+            </div>
+            <div class="ob-note"><span data-icon="info"></span><span data-i18n="ob.adminLater">Windows asks once. infcode reopens by itself and you keep your place.</span></div>
+          </section>
+
+          <section class="ob-step" data-ob-step="3">
+            <span class="ob-hero-icon ok" data-icon="check"></span>
+            <h2 id="obTitle4" data-i18n="ob.readyTitle">You're ready to go</h2>
+            <p class="ob-lead" data-i18n="ob.readyBody">Launch OpenCode from here or from your desktop. infcode stays in the tray and takes over at the limit.</p>
+            <ul class="ob-checks">
+              <li><span data-icon="check"></span><span data-i18n="ob.r1">OpenCode Desktop opens already protected.</span></li>
+              <li><span data-icon="check"></span><span data-i18n="ob.r2">New IPs and saved chats appear in the dashboard.</span></li>
+              <li><span data-icon="check"></span><span data-i18n="ob.r3">The welcome tour is always available in Advanced → infcode app.</span></li>
+            </ul>
+            <div class="ob-note"><span data-icon="info"></span><span data-i18n="ob.readyNote">One rule: keep infcode open or in the tray. Quitting it stops automatic protection.</span></div>
+          </section>
+        </div>
+
+        <div class="ob-actions">
+          <div class="ob-pips" aria-hidden="true">
+            <span class="ob-pip active"></span><span class="ob-pip"></span><span class="ob-pip"></span><span class="ob-pip"></span>
+          </div>
+          <div class="ob-btns">
+            <button id="obBack" class="btn btn-sm btn-ghost" data-i18n="ob.back" hidden>Back</button>
+            <button id="obNext" class="btn btn-sm btn-solid" data-i18n="ob.next">Continue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 <script>
   /* ======================================================================
      Strings: every user-visible text lives here, in English (en) and
@@ -2609,124 +3779,9 @@
      ====================================================================== */
   const STRINGS = {
     en: {
-      "app.version": "v3.1.1",
+      "app.version": "v1.0.0",
       "view.simple": "Simple",
       "view.advanced": "Advanced",
-      "view.ranking": "Ranking",
-      "rk.kicker": "Ranking",
-      "rk.joinTitle": "See who gets the most out of infcode",
-      "rk.joinText": "Join with a nickname and infcode adds your OpenCode tokens and new IPs to a weekly ranking. Only inside the app, never on a website. It's optional and you can leave any time.",
-      "rk.sendsT": "What is sent",
-      "rk.sends": "Your nickname, and per message: the time, the model and the token counts (free OpenCode Zen only). Plus how many new IPs you got.",
-      "rk.neverT": "Never sent",
-      "rk.never": "Your chats, titles, projects, folders, your IP or your PC's name.",
-      "rk.handlePh": "nickname",
-      "rk.join": "Join the ranking",
-      "rk.haveCode": "Already in on another PC?",
-      "rk.codePh": "6-letter code",
-      "rk.claim": "Link this PC",
-      "rk.you": "You in the ranking",
-      "rk.review": "In review",
-      "rk.pausedTag": "Paused",
-      "rk.syncNow": "Upload now",
-      "rk.link": "Link another PC",
-      "rk.more": "Settings",
-      "rk.reviewNote": "Your numbers are far ahead of everyone else, so the infcode team checks them before others can see you. You still see your own place.",
-      "rk.reviewShort": "you're in review: others don't see you yet",
-      "rk.linkHow": "On the other PC open Ranking → \"Already in on another PC?\" and type this code:",
-      "rk.linkLeft": "{s} s left",
-      "rk.rename": "Change nickname",
-      "rk.renameWait": "You can change it again in {d} days.",
-      "rk.devices": "Your PCs",
-      "rk.thisPc": "this PC",
-      "rk.seen": "last upload {ago}",
-      "rk.unlink": "Unlink",
-      "rk.unlinkT": "Unlink this PC?",
-      "rk.unlinkB": "{pc} will stop adding to your ranking. What it already uploaded stays.",
-      "rk.pause": "Pause uploads",
-      "rk.resume": "Resume uploads",
-      "rk.pausedLine": "Uploads are paused on this PC.",
-      "rk.leave": "Leave and delete my data",
-      "rk.leaveT": "Leave the ranking?",
-      "rk.leaveB": "Your nickname, your numbers and your linked PCs are deleted from the server right away. This can't be undone.",
-      "rk.left": "You left the ranking. Your data was deleted.",
-      "rk.kNoCache": "Tokens",
-      "rk.kCache": "With cache",
-      "rk.kIps": "New IPs",
-      "rk.pWeek": "This week",
-      "rk.pAll": "All time",
-      "rk.hint.nocache": "Input + output tokens: the real work. Free OpenCode Zen only.",
-      "rk.hint.cache": "Everything the model processed, cache reads and writes included.",
-      "rk.hint.ips": "How many times infcode got a new IP. All time includes the ones from before you joined.",
-      "rk.loading": "Loading…",
-      "rk.emptyBoard": "Nobody here yet. Be the first!",
-      "rk.total": "{n} people on this board",
-      "rk.notOnBoard": "you'll appear once you have numbers here",
-      "rk.offline": "Can't reach github.com/krystaldevrblx/infcode right now.",
-      "rk.synced": "Uploaded {ago}",
-      "rk.notYet": "Nothing uploaded yet",
-      "rk.weekLine": "this week: {n} tokens, {ips} new IPs",
-      "rk.agoNow": "just now",
-      "rk.agoMin": "{n} min ago",
-      "rk.agoH": "{n} h ago",
-      "rk.agoD": "{n} days ago",
-      "rk.joined": "You're in the ranking as @{h}.",
-      "rk.linked": "This PC now adds to @{h}.",
-      "rk.renamed": "You're now @{h}.",
-      "rk.uploaded": "Uploaded. {n} new tokens counted.",
-      "rk.funT": "Your numbers",
-      "rk.funSub": "Worked out on this PC from your OpenCode history. Not uploaded.",
-      "rk.funEmpty": "No OpenCode Zen messages on this PC yet.",
-      "rk.f.ips": "New IPs (total)",
-      "rk.f.goodIps": "IPs that worked (total)",
-      "rk.f.streak": "Streak",
-      "rk.f.days": "{n} days",
-      "rk.f.active": "{n} active",
-      "rk.f.speed": "Model speed",
-      "rk.f.tps": "{n} tok/s",
-      "rk.f.longest": "Longest answer",
-      "rk.f.tokens": "tokens",
-      "rk.f.hour": "You are",
-      "rk.f.kind.owl": "a night owl",
-      "rk.f.kind.early": "an early bird",
-      "rk.f.kind.office": "office hours",
-      "rk.f.kind.evening": "an evening coder",
-      "rk.f.cache": "Cache reused",
-      "rk.f.model": "Favourite model",
-      "rk.f.best": "Best day",
-      "rk.f.quijotes": "Don Quixotes",
-      "rk.f.quijotesSmall": "worth of text",
-      "rk.f.msgs": "Answers",
-      "rk.commT": "Everyone this week",
-      "rk.commAllT": "Everyone, all time",
-      "rk.c.people": "People",
-      "rk.c.tokens": "Tokens",
-      "rk.c.withCache": "{n} with cache",
-      "rk.c.ips": "New IPs",
-      "rk.c.msgs": "Answers",
-      "rk.c.model": "Top model",
-      "rk.c.peak": "Busiest hour",
-      "rk.c.record": "Longest answer",
-      "rk.e.error": "Something went wrong. Please try again.",
-      "rk.e.offline": "Can't reach github.com/krystaldevrblx/infcode right now. Check your connection and try again.",
-      "rk.e.unavailable": "The ranking isn't available right now. Please try again later.",
-      "rk.e.busy": "The ranking is busy right now. Please try again in a little while.",
-      "rk.e.rate": "Too many tries from here right now. Please try again later.",
-      "rk.e.auth": "This PC isn't in the ranking (or was removed). Join again.",
-      "rk.e.already": "This PC is already in the ranking.",
-      "rk.e.handle_empty": "Pick a nickname of at least 1 character.",
-      "rk.e.handle_long": "Nicknames can have at most 20 characters.",
-      "rk.e.handle_chars": "Use only letters, numbers, _ . and -.",
-      "rk.e.handle_reserved": "That nickname is reserved. Pick another one.",
-      "rk.e.handle_blocked": "That nickname isn't allowed. Pick another one.",
-      "rk.e.handle_taken": "Someone already has that nickname. Pick another one.",
-      "rk.e.handle_wait": "You can change your nickname once every 7 days.",
-      "rk.e.code_bad": "That code isn't valid or has expired. Make a new one on the other PC.",
-      "rk.e.devices_full": "Your account already has 5 PCs. Unlink one first.",
-      "rk.e.device_unknown": "That PC isn't linked to your account.",
-      "rk.e.app_only": "Please update infcode and try again.",
-      "rk.e.bad_request": "Please update infcode and try again.",
-      "rk.e.off": "Uploads are paused on this PC.",
       "refresh": "Refresh now",
       "win.min": "Minimize", "win.max": "Maximize", "win.restore": "Restore", "win.close": "Close",
 
@@ -3276,128 +4331,105 @@
       "tip.copyDiag": ["Copy diagnostics", "Copies a report you can send when you ask for help. It contains your IPs, so check it before posting it publicly.", "Full technical snapshot in JSON."],
       "tip.path": ["'opencode' command", "Whether typing 'opencode' in a new terminal starts the protected version.", "%LOCALAPPDATA%\\infcode\\bin first in your user PATH."],
       "tip.uninstall": ["Uninstall", "Removes infcode's background protection and settings and puts OpenCode back to normal. Your projects and chats are not touched.", "Stops the service, removes startup tasks and the firewall rule, restores OpenCode Desktop, cleans PATH, disconnects WARP and deletes %LOCALAPPDATA%\\infcode."],
-      "tip.language": ["Language", "infcode's language. Automatic uses Spanish when Windows is in Spanish, English otherwise. It switches right away; the tray menu and popups pick it up the next time they open."]
+      "tip.language": ["Language", "infcode's language. Automatic uses Spanish when Windows is in Spanish, English otherwise. It switches right away; the tray menu and popups pick it up the next time they open."],
+
+      "app.showTour": "Welcome tour",
+      "tip.showTour": ["Welcome tour", "Opens the four-step introduction again."],
+
+      "admin.title": "Run infcode as administrator",
+      "admin.body": "Windows is holding back the leak blocker and some repairs. Restart once with permission and infcode can finish setting itself up.",
+      "admin.restart": "Restart as administrator",
+      "admin.restarting": "Restarting infcode with administrator permission…",
+      "admin.failed": "Couldn't restart as administrator. Try again from the banner.",
+      "admin.dismiss": "Dismiss for now",
+
+      "ob.stepOf": "Step {n} of {total}",
+      "ob.step1": "Welcome",
+      "ob.step2": "How it works",
+      "ob.step3": "Permissions",
+      "ob.step4": "Ready",
+      "ob.skip": "Skip tour",
+      "ob.back": "Back",
+      "ob.next": "Continue",
+      "ob.start": "Open the dashboard",
+      "ob.railKicker": "Quick start",
+      "ob.railTitle": "Your OpenCode, kept running.",
+      "ob.railFoot": "Runs quietly in the tray",
+      "ob.welcomeTitle": "Welcome to infcode",
+      "ob.welcomeBody": "infcode keeps OpenCode working when you hit the free limit. It gets a fresh address, tells your chat to continue, and stays out of the way.",
+      "ob.f1t": "Fresh IP at the limit",
+      "ob.f1b": "A new address in about 12 seconds, without losing the chat.",
+      "ob.f2t": "Continues by itself",
+      "ob.f2b": "Types 'continue' for you and keeps the same project.",
+      "ob.f3t": "Quiet in the background",
+      "ob.f3b": "Lives in the tray. Close the window and protection keeps running.",
+      "ob.howTitle": "Three moves, on repeat",
+      "ob.howBody": "You don't have to press anything. When OpenCode hits the limit, infcode handles the next step.",
+      "ob.h1t": "It notices the limit",
+      "ob.h1b": "The free messages on this address are used up.",
+      "ob.h2t": "It changes the address",
+      "ob.h2b": "WARP first, Tor or your own proxy if you chose them.",
+      "ob.h3t": "It resumes your work",
+      "ob.h3b": "Your chat continues where it stopped, with its context.",
+      "ob.howNote": "Every change is logged in Advanced → Activity, with the time and the new address.",
+      "ob.adminTitle": "One permission, then it can finish",
+      "ob.adminBody": "Windows needs your approval for the leak blocker, the startup task, and some repairs. It is a one-time prompt.",
+      "ob.adminChecking": "Checking permission…",
+      "ob.adminOn": "Running with administrator permission",
+      "ob.adminOff": "Running as a standard user",
+      "ob.adminNote": "You can use infcode without it. The leak blocker and some repairs stay limited until you restart.",
+      "ob.adminNow": "Restart as administrator",
+      "ob.adminLater": "Windows asks once. infcode reopens by itself and you keep your place.",
+      "ob.readyTitle": "You're ready to go",
+      "ob.readyBody": "Launch OpenCode from here or from your desktop. infcode stays in the tray and takes over at the limit.",
+      "ob.r1": "OpenCode Desktop opens already protected.",
+      "ob.r2": "New IPs and saved chats appear in the dashboard.",
+      "ob.r3": "The welcome tour is always available in Advanced → infcode app.",
+      "ob.readyNote": "One rule: keep infcode open or in the tray. Quitting it stops automatic protection.",
+      "radar.kicker": "Today",
+      "radar.answers": "free answers",
+      "radar.reset": "Free messages come back in",
+      "radar.soon": "any minute now",
+      "radar.chats": "Chats",
+      "radar.ips": "New addresses",
+      "radar.limits": "Limits handled",
+      "radar.continues": "Continues sent",
+      "radar.tokens": "Tokens today",
+      "sec.data": "Your data",
+      "data.create": "Save a restore point",
+      "data.open": "Open folder",
+      "data.export": "Export chats",
+      "data.note": "A restore point copies OpenCode's chats and infcode's settings. Restoring asks you to close OpenCode first and saves the current state before it changes anything.",
+      "data.empty": "No restore points yet. Save one before a big change.",
+      "data.none": "None yet",
+      "data.saved": "{n} of {max} saved",
+      "data.pointSub": "{chats} chats · {size}",
+      "data.restore": "Restore",
+      "data.restoreT": "Restore this snapshot?",
+      "data.restoreB": "OpenCode's chats and infcode's settings will go back to {when}. OpenCode must be closed first. The current state is saved automatically before anything changes.",
+      "data.restoring": "Restoring…",
+      "data.restoreDone": "Restored.",
+      "data.created": "Restore point saved.",
+      "data.exported": "Chats exported to Documents\\infcode-chats.",
+      "legacy.title": "openhop found on this PC",
+      "legacy.body": "Switch to infcode in one click. Your settings come over, openhop's background parts stop, and the openhop folder stays where it is.",
+      "legacy.switch": "Switch to infcode",
+      "legacy.dismiss": "Not now",
+      "legacy.confirmT": "Switch from openhop to infcode?",
+      "legacy.confirmB": "infcode will stop openhop's background workers and logon tasks, take its old shim folder out of PATH, and copy settings infcode does not have yet. The openhop folder is not deleted, so you can go back.",
+      "legacy.switched": "infcode is now in charge. The openhop folder was kept.",
+      "legacy.failed": "Could not switch. Nothing was deleted.",
+      "tip.radar": ["Limit radar", "What OpenCode's free tier did today on this PC, and when the daily limit resets. There is no honest 'messages left' number: the cap belongs to each address and OpenCode does not publish it."],
+      "tip.createRestore": ["Save a restore point", "Copies OpenCode's chat database and infcode's settings into %LOCALAPPDATA%\\infcode\\restore. The last five are kept."],
+      "tip.exportChats": ["Export chats", "Writes every chat with text to Markdown files in Documents\\infcode-chats. Nothing leaves your PC."],
+      "tip.restoreTag": ["Restore points", "Snapshots you can go back to. Restoring needs OpenCode closed."],
+      "tip.legacy": ["openhop switch", "Detected an openhop install. The switch is opt-in and keeps the openhop folder."]
     },
 
     /* Spanish (Spain, "tú"). Same keys as above; a missing key falls back to English. */
     es: {
       "view.simple": "Simple",
       "view.advanced": "Avanzado",
-      "view.ranking": "Ranking",
-      "rk.kicker": "Ranking",
-      "rk.joinTitle": "Mira quién le saca más partido a infcode",
-      "rk.joinText": "Únete con un apodo y infcode suma tus tokens de OpenCode y tus IPs nuevas a un ranking semanal. Solo dentro de la app, nunca en una web. Es opcional y puedes salir cuando quieras.",
-      "rk.sendsT": "Qué se envía",
-      "rk.sends": "Tu apodo y, por cada mensaje: la hora, el modelo y los tokens (solo OpenCode Zen gratis). Y cuántas IPs nuevas has conseguido.",
-      "rk.neverT": "Nunca se envía",
-      "rk.never": "Tus chats, títulos, proyectos, carpetas, tu IP ni el nombre de tu PC.",
-      "rk.handlePh": "apodo",
-      "rk.join": "Unirme al ranking",
-      "rk.haveCode": "¿Ya estás en otro PC?",
-      "rk.codePh": "código de 6 letras",
-      "rk.claim": "Enlazar este PC",
-      "rk.you": "Tú en el ranking",
-      "rk.review": "En revisión",
-      "rk.pausedTag": "En pausa",
-      "rk.syncNow": "Subir ahora",
-      "rk.link": "Enlazar otro PC",
-      "rk.more": "Ajustes",
-      "rk.reviewNote": "Tus números están muy por encima del resto, así que el equipo de infcode los revisa antes de que los demás te vean. Tú sigues viendo tu puesto.",
-      "rk.reviewShort": "estás en revisión: los demás aún no te ven",
-      "rk.linkHow": "En el otro PC abre Ranking → \"¿Ya estás en otro PC?\" y escribe este código:",
-      "rk.linkLeft": "quedan {s} s",
-      "rk.rename": "Cambiar apodo",
-      "rk.renameWait": "Podrás cambiarlo de nuevo en {d} días.",
-      "rk.devices": "Tus PCs",
-      "rk.thisPc": "este PC",
-      "rk.seen": "última subida {ago}",
-      "rk.unlink": "Desenlazar",
-      "rk.unlinkT": "¿Desenlazar este PC?",
-      "rk.unlinkB": "{pc} dejará de sumar a tu ranking. Lo que ya subió se queda.",
-      "rk.pause": "Pausar subidas",
-      "rk.resume": "Reanudar subidas",
-      "rk.pausedLine": "Las subidas están en pausa en este PC.",
-      "rk.leave": "Salir y borrar mis datos",
-      "rk.leaveT": "¿Salir del ranking?",
-      "rk.leaveB": "Tu apodo, tus números y tus PCs enlazados se borran del servidor al momento. No se puede deshacer.",
-      "rk.left": "Has salido del ranking. Tus datos se han borrado.",
-      "rk.kNoCache": "Tokens",
-      "rk.kCache": "Con caché",
-      "rk.kIps": "IPs nuevas",
-      "rk.pWeek": "Esta semana",
-      "rk.pAll": "Desde siempre",
-      "rk.hint.nocache": "Tokens de entrada + salida: el trabajo de verdad. Solo OpenCode Zen gratis.",
-      "rk.hint.cache": "Todo lo que procesó el modelo, incluida la caché (lectura y escritura).",
-      "rk.hint.ips": "Cuántas veces infcode te dio una IP nueva. «Desde siempre» incluye las de antes de unirte.",
-      "rk.loading": "Cargando…",
-      "rk.emptyBoard": "Aquí no hay nadie todavía. ¡Sé el primero!",
-      "rk.total": "{n} personas en esta clasificación",
-      "rk.notOnBoard": "aparecerás cuando tengas números aquí",
-      "rk.offline": "No se puede conectar con github.com/krystaldevrblx/infcode ahora mismo.",
-      "rk.synced": "Subido {ago}",
-      "rk.notYet": "Todavía no se ha subido nada",
-      "rk.weekLine": "esta semana: {n} tokens, {ips} IPs nuevas",
-      "rk.agoNow": "hace un momento",
-      "rk.agoMin": "hace {n} min",
-      "rk.agoH": "hace {n} h",
-      "rk.agoD": "hace {n} días",
-      "rk.joined": "Ya estás en el ranking como @{h}.",
-      "rk.linked": "Este PC ya suma para @{h}.",
-      "rk.renamed": "Ahora eres @{h}.",
-      "rk.uploaded": "Subido. {n} tokens nuevos contados.",
-      "rk.funT": "Tus números",
-      "rk.funSub": "Calculados en este PC con tu historial de OpenCode. No se suben.",
-      "rk.funEmpty": "Todavía no hay mensajes de OpenCode Zen en este PC.",
-      "rk.f.ips": "IPs nuevas (total)",
-      "rk.f.goodIps": "IPs que funcionaron (total)",
-      "rk.f.streak": "Racha",
-      "rk.f.days": "{n} días",
-      "rk.f.active": "{n} activos",
-      "rk.f.speed": "Velocidad del modelo",
-      "rk.f.tps": "{n} tok/s",
-      "rk.f.longest": "Respuesta más larga",
-      "rk.f.tokens": "tokens",
-      "rk.f.hour": "Eres",
-      "rk.f.kind.owl": "búho nocturno",
-      "rk.f.kind.early": "madrugador",
-      "rk.f.kind.office": "de horario de oficina",
-      "rk.f.kind.evening": "de tarde-noche",
-      "rk.f.cache": "Caché reutilizada",
-      "rk.f.model": "Modelo favorito",
-      "rk.f.best": "Mejor día",
-      "rk.f.quijotes": "Quijotes",
-      "rk.f.quijotesSmall": "de texto",
-      "rk.f.msgs": "Respuestas",
-      "rk.commT": "Todos esta semana",
-      "rk.commAllT": "Todos, desde siempre",
-      "rk.c.people": "Personas",
-      "rk.c.tokens": "Tokens",
-      "rk.c.withCache": "{n} con caché",
-      "rk.c.ips": "IPs nuevas",
-      "rk.c.msgs": "Respuestas",
-      "rk.c.model": "Modelo más usado",
-      "rk.c.peak": "Hora punta",
-      "rk.c.record": "Respuesta más larga",
-      "rk.e.error": "Algo ha fallado. Inténtalo otra vez.",
-      "rk.e.offline": "No se puede conectar con github.com/krystaldevrblx/infcode ahora mismo. Revisa tu conexión y vuelve a probar.",
-      "rk.e.unavailable": "El ranking no está disponible ahora mismo. Prueba más tarde.",
-      "rk.e.busy": "El ranking está muy ocupado ahora mismo. Prueba dentro de un rato.",
-      "rk.e.rate": "Demasiados intentos desde aquí. Prueba más tarde.",
-      "rk.e.auth": "Este PC no está en el ranking (o lo han quitado). Vuelve a unirte.",
-      "rk.e.already": "Este PC ya está en el ranking.",
-      "rk.e.handle_empty": "Elige un apodo de al menos 1 carácter.",
-      "rk.e.handle_long": "El apodo puede tener como mucho 20 caracteres.",
-      "rk.e.handle_chars": "Usa solo letras, números, _ . y -.",
-      "rk.e.handle_reserved": "Ese apodo está reservado. Elige otro.",
-      "rk.e.handle_blocked": "Ese apodo no está permitido. Elige otro.",
-      "rk.e.handle_taken": "Ese apodo ya lo tiene alguien. Elige otro.",
-      "rk.e.handle_wait": "Solo puedes cambiar el apodo una vez cada 7 días.",
-      "rk.e.code_bad": "Ese código no vale o ha caducado. Genera uno nuevo en el otro PC.",
-      "rk.e.devices_full": "Tu cuenta ya tiene 5 PCs. Desenlaza uno antes.",
-      "rk.e.device_unknown": "Ese PC no está enlazado a tu cuenta.",
-      "rk.e.app_only": "Actualiza infcode y vuelve a probar.",
-      "rk.e.bad_request": "Actualiza infcode y vuelve a probar.",
-      "rk.e.off": "Las subidas están en pausa en este PC.",
       "refresh": "Recargar ahora",
       "win.min": "Minimizar", "win.max": "Maximizar", "win.restore": "Restaurar", "win.close": "Cerrar",
 
@@ -3945,7 +4977,99 @@
       "tip.copyDiag": ["Copiar diagnóstico", "Copia un informe que puedes enviar cuando pidas ayuda. Lleva tus IPs, así que revísalo antes de publicarlo.", "Foto técnica completa en JSON."],
       "tip.path": ["Comando 'opencode'", "Si al escribir 'opencode' en una terminal nueva se abre la versión protegida.", "%LOCALAPPDATA%\\infcode\\bin el primero en tu PATH de usuario."],
       "tip.uninstall": ["Desinstalar", "Quita la protección en segundo plano y los ajustes de infcode y deja OpenCode como estaba. Tus proyectos y chats no se tocan.", "Para el servicio, quita las tareas de inicio y la regla del firewall, restaura OpenCode Desktop, limpia el PATH, desconecta WARP y borra %LOCALAPPDATA%\\infcode."],
-      "tip.language": ["Idioma", "El idioma de infcode. Automático usa español si Windows está en español y si no, inglés. Cambia al momento; el menú de la bandeja y los avisos lo cogen la próxima vez que se abren."]
+      "tip.language": ["Idioma", "El idioma de infcode. Automático usa español si Windows está en español y si no, inglés. Cambia al momento; el menú de la bandeja y los avisos lo cogen la próxima vez que se abren."],
+
+      "app.showTour": "Tour de bienvenida",
+      "tip.showTour": ["Tour de bienvenida", "Vuelve a abrir la introducción de cuatro pasos."],
+
+      "admin.title": "Ejecuta infcode como administrador",
+      "admin.body": "Windows está frenando el bloqueo de fugas y algunas reparaciones. Reinicia una vez con permiso y infcode terminará de configurarse.",
+      "admin.restart": "Reiniciar como administrador",
+      "admin.restarting": "Reiniciando infcode con permiso de administrador…",
+      "admin.failed": "No se pudo reiniciar como administrador. Prueba otra vez desde el aviso.",
+      "admin.dismiss": "Ocultar por ahora",
+
+      "ob.stepOf": "Paso {n} de {total}",
+      "ob.step1": "Bienvenida",
+      "ob.step2": "Cómo funciona",
+      "ob.step3": "Permisos",
+      "ob.step4": "Listo",
+      "ob.skip": "Saltar el tour",
+      "ob.back": "Atrás",
+      "ob.next": "Continuar",
+      "ob.start": "Abrir el panel",
+      "ob.railKicker": "Inicio rápido",
+      "ob.railTitle": "Tu OpenCode, siempre en marcha.",
+      "ob.railFoot": "Vive en la bandeja, sin molestar",
+      "ob.welcomeTitle": "Bienvenido a infcode",
+      "ob.welcomeBody": "infcode mantiene OpenCode funcionando cuando llegas al límite gratis. Consigue una dirección nueva, le dice a tu chat que siga y no se interpone.",
+      "ob.f1t": "IP nueva en el límite",
+      "ob.f1b": "Una dirección nueva en unos 12 segundos, sin perder el chat.",
+      "ob.f2t": "Sigue solo",
+      "ob.f2b": "Escribe 'continue' por ti y mantiene el mismo proyecto.",
+      "ob.f3t": "Tranquilo en segundo plano",
+      "ob.f3b": "Vive en la bandeja. Cierra la ventana y la protección sigue.",
+      "ob.howTitle": "Tres pasos, en bucle",
+      "ob.howBody": "No tienes que pulsar nada. Cuando OpenCode llega al límite, infcode se encarga del siguiente paso.",
+      "ob.h1t": "Detecta el límite",
+      "ob.h1b": "Los mensajes gratis de esta dirección se han agotado.",
+      "ob.h2t": "Cambia la dirección",
+      "ob.h2b": "Primero WARP; Tor o tu proxy si los elegiste.",
+      "ob.h3t": "Retoma tu trabajo",
+      "ob.h3b": "Tu chat continúa donde se quedó, con su contexto.",
+      "ob.howNote": "Cada cambio queda en Avanzado → Actividad, con la hora y la dirección nueva.",
+      "ob.adminTitle": "Un permiso y termina de configurarse",
+      "ob.adminBody": "Windows necesita tu aprobación para el bloqueo de fugas, la tarea de inicio y algunas reparaciones. Solo pregunta una vez.",
+      "ob.adminChecking": "Comprobando permiso…",
+      "ob.adminOn": "Funcionando con permiso de administrador",
+      "ob.adminOff": "Funcionando como usuario normal",
+      "ob.adminNote": "Puedes usar infcode sin él. El bloqueo de fugas y algunas reparaciones quedan limitados hasta que reinicies.",
+      "ob.adminNow": "Reiniciar como administrador",
+      "ob.adminLater": "Windows pregunta una vez. infcode se reabre solo y no pierdes el sitio.",
+      "ob.readyTitle": "Todo listo",
+      "ob.readyBody": "Abre OpenCode desde aquí o desde el escritorio. infcode se queda en la bandeja y actúa al llegar al límite.",
+      "ob.r1": "OpenCode Desktop se abre ya protegido.",
+      "ob.r2": "Las IPs nuevas y los chats guardados aparecen en el panel.",
+      "ob.r3": "El tour de bienvenida está siempre en Avanzado → app infcode.",
+      "ob.readyNote": "Una regla: mantén infcode abierto o en la bandeja. Si lo cierras, se para la protección automática.",
+      "radar.kicker": "Hoy",
+      "radar.answers": "respuestas gratis",
+      "radar.reset": "Los mensajes gratis vuelven en",
+      "radar.soon": "en cualquier momento",
+      "radar.chats": "Chats",
+      "radar.ips": "Direcciones",
+      "radar.limits": "Límites",
+      "radar.continues": "Continuaciones",
+      "radar.tokens": "Tokens hoy",
+      "sec.data": "Tus datos",
+      "data.create": "Guardar punto de restauración",
+      "data.open": "Abrir carpeta",
+      "data.export": "Exportar chats",
+      "data.note": "Un punto de restauración copia los chats de OpenCode y los ajustes de infcode. Para restaurar hay que cerrar OpenCode primero y se guarda el estado actual antes de cambiar nada.",
+      "data.empty": "Aún no hay puntos de restauración. Guarda uno antes de un cambio grande.",
+      "data.none": "Ninguno",
+      "data.saved": "{n} de {max} guardados",
+      "data.pointSub": "{chats} chats · {size}",
+      "data.restore": "Restaurar",
+      "data.restoreT": "¿Restaurar esta copia?",
+      "data.restoreB": "Los chats de OpenCode y los ajustes de infcode volverán a {when}. OpenCode debe estar cerrado. El estado actual se guarda solo antes de cambiar nada.",
+      "data.restoring": "Restaurando…",
+      "data.restoreDone": "Restaurado.",
+      "data.created": "Punto de restauración guardado.",
+      "data.exported": "Chats exportados a Documentos\\infcode-chats.",
+      "legacy.title": "openhop encontrado en este PC",
+      "legacy.body": "Cambia a infcode con un clic. Tus ajustes vienen, las partes de fondo de openhop se paran y la carpeta de openhop se queda donde está.",
+      "legacy.switch": "Cambiar a infcode",
+      "legacy.dismiss": "Ahora no",
+      "legacy.confirmT": "¿Cambiar de openhop a infcode?",
+      "legacy.confirmB": "infcode parará los procesos de fondo y las tareas de openhop, quitará su antigua carpeta de accesos del PATH y copiará los ajustes que infcode aún no tenga. La carpeta de openhop no se borra, así que puedes volver.",
+      "legacy.switched": "infcode se encarga ahora. La carpeta de openhop se ha conservado.",
+      "legacy.failed": "No se pudo cambiar. No se borró nada.",
+      "tip.radar": ["Radar del límite", "Lo que hizo hoy la capa gratis de OpenCode en este PC y cuándo se reinicia el límite diario. No hay un número honesto de 'mensajes restantes': el cupo es de cada dirección y OpenCode no lo publica."],
+      "tip.createRestore": ["Guardar punto de restauración", "Copia la base de datos de chats de OpenCode y los ajustes de infcode en %LOCALAPPDATA%\\infcode\\restore. Se guardan los cinco últimos."],
+      "tip.exportChats": ["Exportar chats", "Escribe todos los chats con texto en archivos Markdown en Documentos\\infcode-chats. Nada sale de tu PC."],
+      "tip.restoreTag": ["Puntos de restauración", "Copias a las que puedes volver. Para restaurar hay que cerrar OpenCode."],
+      "tip.legacy": ["Cambio desde openhop", "Se detectó una instalación de openhop. El cambio es opcional y conserva la carpeta de openhop."]
     }
   };
 
@@ -4001,7 +5125,7 @@
   /* ---------- Simple / Advanced ---------- */
   const VIEW_KEY = "infcode.view";
   function setView(view, persist = true) {
-    const v = view === "advanced" || view === "ranking" ? view : "simple";
+    const v = view === "advanced" ? "advanced" : "simple";
     const viewChanged = persist && document.body.dataset.view !== v;
     document.body.dataset.view = v;
     if (viewChanged) {
@@ -4012,9 +5136,7 @@
     $("viewAdvanced").classList.toggle("active", v === "advanced");
     $("viewSimple").setAttribute("aria-pressed", String(v === "simple"));
     $("viewAdvanced").setAttribute("aria-pressed", String(v === "advanced"));
-    $("viewRanking").classList.toggle("active", v === "ranking");
-    $("viewRanking").setAttribute("aria-pressed", String(v === "ranking"));
-    if (v === "ranking") loadRanking();
+    if (v === "advanced") loadRestorePoints();
     if (persist) {
       try { localStorage.setItem(VIEW_KEY, v); } catch (e) { /* storage unavailable: just don't remember */ }
     }
@@ -4327,8 +5449,145 @@
     $("tkCost").textContent = t("tk.cost", { n: LANG === "es" ? cost.replace(".", ",") + " $" : "$" + cost });
   }
 
-  function showErrors() {
-    setView("advanced");
+  /* ---------- Limit radar, restore points, openhop switch ---------- */
+  let radarSeq = 0;
+  let radarResetAt = 0;
+  let lastRestorePoints = null;
+  const LEGACY_KEY = "infcode.legacyDismissed";
+
+  function fmtBytes(n) {
+    const v = Math.max(0, Number(n) || 0);
+    if (v < 1024) return v + " B";
+    if (v < 1048576) return Math.round(v / 1024) + " KB";
+    return (v / 1048576).toFixed(1).replace(".", LANG === "es" ? "," : ".") + " MB";
+  }
+
+  async function loadRadar() {
+    const a = api();
+    if (!a || !a.get_limit_radar) return;
+    const seq = ++radarSeq;
+    let r = null;
+    try { r = await a.get_limit_radar(); } catch (e) { r = null; }
+    if (seq !== radarSeq || !r || !r.ok) return;
+    const panel = $("radarPanel");
+    if (!panel) return;
+    panel.hidden = false;
+    radarResetAt = Number(r.reset_at) || 0;
+    $("radarMessages").textContent = fmtCount(r.messages);
+    $("radarChats").textContent = fmtCount(r.chats);
+    $("radarIps").textContent = fmtCount(r.new_ips);
+    $("radarLimits").textContent = fmtCount(r.limits);
+    $("radarContinues").textContent = fmtCount(r.continues);
+    $("radarTokens").textContent = fmtCount(r.tokens);
+    tickRadarClock();
+  }
+
+  function tickRadarClock() {
+    const node = $("radarReset");
+    if (!node) return;
+    if (!radarResetAt) { node.textContent = "—"; return; }
+    const left = Math.max(0, radarResetAt - Math.floor(Date.now() / 1000));
+    if (!left) { node.textContent = t("radar.soon"); return; }
+    const h = Math.floor(left / 3600);
+    const m = Math.floor((left % 3600) / 60);
+    node.textContent = h ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}m`;
+  }
+
+  async function loadRestorePoints() {
+    const a = api();
+    if (!a || !a.list_restore_points) return;
+    let r = null;
+    try { r = await a.list_restore_points(); } catch (e) { r = null; }
+    renderRestorePoints(r);
+  }
+
+  function renderRestorePoints(res) {
+    const list = $("restoreList");
+    if (!list) return;
+    lastRestorePoints = res;
+    const points = (res && res.points) || [];
+    const tag = $("restoreTag");
+    if (tag) tag.textContent = points.length ? t("data.saved", { n: points.length, max: (res && res.max) || 5 }) : t("data.none");
+    list.replaceChildren();
+    if (!points.length) {
+      list.append(el("div", "rp-empty", t("data.empty")));
+      return;
+    }
+    points.forEach((p) => {
+      const row = el("div", "rp-row");
+      const main = el("div", "rp-main");
+      main.append(el("div", "rp-title", String(p.when || p.id || "")),
+                  el("div", "rp-sub", t("data.pointSub", {
+                    chats: fmtCount(p.sessions), size: fmtBytes(p.size || p.db_bytes) })));
+      const btn = el("button", "btn btn-xs", t("data.restore"));
+      btn.onclick = () => confirmDialog(t("data.restoreT"), t("data.restoreB", { when: p.when || p.id }),
+        () => runRestore(p.id), t("data.restore"));
+      row.append(main, btn);
+      list.append(row);
+    });
+  }
+
+  async function runRestore(id) {
+    showToast(t("data.restoring"), "");
+    let r = null;
+    try { r = await api().restore_restore_point(id); } catch (e) { r = { ok: false, message: friendlyError(e) }; }
+    showToast((r && r.message) || t("data.restoreDone"), r && r.ok ? "success" : "error");
+    loadRestorePoints();
+  }
+
+  async function loadLegacyState() {
+    const a = api();
+    if (!a || !a.get_legacy_state) return;
+    let r = null;
+    try { r = await a.get_legacy_state(); } catch (e) { r = null; }
+    const banner = $("legacyBanner");
+    if (!banner) return;
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem(LEGACY_KEY) === "1"; } catch (e) { /* private mode */ }
+    banner.hidden = !(r && r.ok && r.installed && r.can_import) || dismissed;
+  }
+
+  $("btnCreateRestore").onclick = async () => {
+    const btn = $("btnCreateRestore");
+    btn.disabled = true;
+    try {
+      let r = null;
+      try { r = await api().create_restore_point(""); } catch (e) { r = { ok: false, message: friendlyError(e) }; }
+      showToast((r && r.message) || t("data.created"), r && r.ok ? "success" : "error");
+      if (r && r.points) renderRestorePoints({ ok: true, points: r.points });
+      else loadRestorePoints();
+    } finally {
+      btn.disabled = false;
+    }
+  };
+  $("btnOpenRestore").onclick = () => api().open_restore_folder();
+  $("btnExportChats").onclick = async () => {
+    const btn = $("btnExportChats");
+    btn.disabled = true;
+    try {
+      let r = null;
+      try { r = await api().export_chats(); } catch (e) { r = { ok: false, message: friendlyError(e) }; }
+      showToast((r && r.message) || t("data.exported"), r && r.ok ? "success" : "error");
+    } finally {
+      btn.disabled = false;
+    }
+  };
+  $("btnLegacyDismiss").onclick = () => {
+    try { sessionStorage.setItem(LEGACY_KEY, "1"); } catch (e) { /* private mode */ }
+    $("legacyBanner").hidden = true;
+  };
+  $("btnLegacySwitch").onclick = () => confirmDialog(t("legacy.confirmT"), t("legacy.confirmB"), async () => {
+    let r = null;
+    try { r = await api().import_legacy(); } catch (e) { r = { ok: false, message: friendlyError(e) }; }
+    showToast((r && r.message) || (r && r.ok ? t("legacy.switched") : t("legacy.failed")),
+              r && r.ok ? "success" : "error");
+    if (r && r.ok) {
+      $("legacyBanner").hidden = true;
+      loadAppSettings();
+    }
+  }, t("legacy.switch"));
+
+  function showErrors() {    setView("advanced");
     selectTab("opencode");
     $("activityCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -4795,282 +6054,6 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && $("modalBg").classList.contains("show")) closeModal();
   });
-
-  /* ---------- Ranking (opt-in; Python side: src/rank.py) ---------- */
-  const RK = { kind: "nocache", period: "week", status: null, board: null, boards: {}, loadingBoard: false, me: null, fun: null, seq: 0, linkTimer: null, linkUntil: 0, settings: false };
-
-  function rkErr(r) {
-    const code = String((r && r.code) || "error");
-    const key = "rk.e." + code;
-    const s = t(key);
-    if (s !== key) return s;
-    return LANG === "en" && r && r.message ? String(r.message) : t("rk.e.error");
-  }
-  function rkVal(v) { return RK.kind === "ips" ? String(Math.max(0, Math.round(Number(v) || 0))) : fmtCount(v); }
-  function rkAgo(sec) {
-    if (!sec) return "";
-    const d = Math.max(0, Math.round(Date.now() / 1000 - sec));
-    if (d < 90) return t("rk.agoNow");
-    if (d < 5400) return t("rk.agoMin", { n: Math.round(d / 60) });
-    if (d < 172800) return t("rk.agoH", { n: Math.round(d / 3600) });
-    return t("rk.agoD", { n: Math.round(d / 86400) });
-  }
-  function rkFact(dl, label, value, small) {
-    const d = el("div");
-    const dd = el("dd", null, value);
-    if (small) dd.append(el("small", null, small));
-    d.append(el("dt", null, label), dd);
-    dl.append(d);
-  }
-
-  async function loadRanking(quiet = false) {
-    const a = api();
-    if (!a || !a.rank_status) return;
-    const seq = ++RK.seq;
-    let st = null;
-    try { st = await a.rank_status(); } catch (e) { st = null; }
-    if (seq !== RK.seq) return;
-    RK.status = st;
-    rkRender();
-    const jobs = [rkLoadBoard()];
-    if (st && st.joined) jobs.push(a.rank_me().then((r) => { RK.me = r; }).catch(() => {}));
-    if (!quiet || !RK.fun) jobs.push(a.rank_stats().then((r) => { RK.fun = r; }).catch(() => {}));
-    await Promise.all(jobs);
-    if (seq !== RK.seq) return;
-    if (RK.me && !RK.me.ok && RK.me.code === "auth") {  // removed from another PC
-      try { RK.status = await a.rank_status(); } catch (e) { /* keep the old one */ }
-    }
-    rkRender();
-  }
-
-  async function rkLoadBoard() {
-    const a = api();
-    if (!a || !a.rank_board) return;
-    const want = RK.kind + "|" + RK.period;
-    let r = null;
-    try { r = await a.rank_board(RK.kind, RK.period); } catch (e) { r = null; }
-    if (r && r.ok) RK.boards[want] = r;
-    if (want === RK.kind + "|" + RK.period) {
-      // Keep what's on screen if the new one failed but we already show something for this board.
-      RK.board = r && r.ok ? r : (RK.boards[want] || r);
-      RK.loadingBoard = false;
-    }
-  }
-
-  // Switching Tokens / With cache / New IPs or the period: show the cached board at once (or keep the old one,
-  // dimmed) while the fresh one loads, so the list never collapses to a single "Loading..." line.
-  async function rkSwitchBoard() {
-    const key = RK.kind + "|" + RK.period;
-    if (RK.boards[key]) RK.board = RK.boards[key];
-    RK.loadingBoard = true;
-    rkRender();
-    await rkLoadBoard();
-    rkRender();
-  }
-
-  function rkRender() {
-    const st = RK.status;
-    if (!st) return;
-    const joined = Boolean(st.joined);
-    $("rkJoin").hidden = joined;
-    $("rkMe").hidden = !joined;
-    document.querySelectorAll("#rkKinds button").forEach((b) => b.classList.toggle("active", b.dataset.kind === RK.kind));
-    document.querySelectorAll("#rkPeriods button").forEach((b) => b.classList.toggle("active", b.dataset.period === RK.period));
-    $("rkKindHint").textContent = t("rk.hint." + RK.kind);
-
-    if (joined) {
-      const me = RK.me && RK.me.ok ? RK.me : null;
-      $("rkMyHandle").textContent = "@" + ((me && me.handle) || st.handle || "");
-      const review = Boolean((me && me.status === "review") || st.review);
-      $("rkReview").hidden = !review;
-      $("rkReviewNote").hidden = !review;
-      $("rkPaused").hidden = !st.paused;
-      let line = st.last_sync ? t("rk.synced", { ago: rkAgo(st.last_sync) }) : t("rk.notYet");
-      if (st.paused) line = t("rk.pausedLine");
-      else if (st.last_result && st.last_result !== "ok") line += " · " + rkErr({ code: st.last_result });
-      if (me) line += " · " + t("rk.weekLine", { n: fmtCount(me.totals.week.nocache), ips: me.totals.week.ips });
-      $("rkSyncLine").textContent = line;
-      $("rkPauseBtn").textContent = t(st.paused ? "rk.resume" : "rk.pause");
-      $("rkSettings").hidden = !RK.settings;
-      const devs = $("rkDevices");
-      devs.replaceChildren();
-      if (me && Array.isArray(me.devices)) {
-        for (const d of me.devices) {
-          const row = el("div", "rk-dev");
-          row.append(el("span", null, d.label || "PC"), el("span", "rk-sub", (d.this ? t("rk.thisPc") + " · " : "") + t("rk.seen", { ago: rkAgo(Math.round((d.last_seen || 0) / 1000)) })));
-          if (!d.this) {
-            const b = el("button", "btn btn-sm btn-ghost", t("rk.unlink"));
-            b.onclick = () => confirmDialog(t("rk.unlinkT"), t("rk.unlinkB", { pc: d.label || "PC" }), async () => {
-              const r = await api().rank_remove_device(d.id);
-              if (!r || !r.ok) showToast(rkErr(r), "error");
-              loadRanking(true);
-            }, t("rk.unlink"));
-            row.append(b);
-          }
-          devs.append(row);
-        }
-      }
-      if (me) {
-        const wait = Number(me.handle_change_at || 0) - Date.now();
-        $("rkRenameHint").textContent = wait > 60000 ? t("rk.renameWait", { d: Math.ceil(wait / 86400000) }) : "";
-      }
-    }
-    rkRenderBoard();
-    rkRenderFun();
-    rkRenderComm();
-  }
-
-  function rkRenderBoard() {
-    const ol = $("rkRows");
-    ol.replaceChildren();
-    const r = RK.board;
-    ol.classList.toggle("stale", Boolean(RK.loadingBoard && r && r !== RK.boards[RK.kind + "|" + RK.period]));
-    $("rkBoardNote").textContent = "";
-    if (!r) { ol.append(el("li", "rk-empty", t("rk.loading"))); return; }
-    if (!r.ok) { ol.append(el("li", "rk-empty", rkErr(r))); return; }
-    const rows = Array.isArray(r.rows) ? r.rows : [];
-    const me = r.me && r.me.handle ? r.me : null;
-    if (!rows.length) ol.append(el("li", "rk-empty", t("rk.emptyBoard")));
-    let shownMe = false;
-    for (const x of rows) {
-      const mine = Boolean(me && x.handle === me.handle);
-      shownMe = shownMe || mine;
-      const li = el("li", "rk-row" + (x.rank <= 3 ? " top" + x.rank : "") + (mine ? " mine" : ""));
-      li.append(el("span", "pos", "#" + x.rank), el("span", "who", "@" + x.handle), el("span", "val", rkVal(x.value)));
-      ol.append(li);
-    }
-    if (me && !shownMe && me.value > 0 && me.rank) {
-      if (rows.length) ol.append(el("li", "rk-row gap", "⋯"));
-      const li = el("li", "rk-row mine");
-      li.append(el("span", "pos", "#" + me.rank), el("span", "who", "@" + me.handle), el("span", "val", rkVal(me.value)));
-      ol.append(li);
-    }
-    const notes = [];
-    if (Number(r.total) > 0) notes.push(t("rk.total", { n: r.total }));
-    if (me && !(me.value > 0)) notes.push(t("rk.notOnBoard"));
-    if (me && me.status === "review") notes.push(t("rk.reviewShort"));
-    $("rkBoardNote").textContent = notes.join(" · ");
-  }
-
-  function rkRenderFun() {
-    const dl = $("rkFun");
-    dl.replaceChildren();
-    const f = RK.fun;
-    if (!f) { dl.append(el("div", "rk-sub", t("rk.loading"))); return; }
-    if (!f.ok || f.empty) { dl.append(el("div", "rk-sub", t("rk.funEmpty"))); return; }
-    rkFact(dl, t("rk.f.ips"), String(f.hops));
-    if (f.good_hops != null) rkFact(dl, t("rk.f.goodIps"), String(f.good_hops));
-    rkFact(dl, t("rk.f.streak"), t("rk.f.days", { n: f.streak }), t("rk.f.active", { n: f.days_active }));
-    rkFact(dl, t("rk.f.speed"), t("rk.f.tps", { n: f.speed }));
-    rkFact(dl, t("rk.f.longest"), fmtCount(f.longest), t("rk.f.tokens"));
-    rkFact(dl, t("rk.f.hour"), t("rk.f.kind." + f.hour_kind), String(f.fav_hour).padStart(2, "0") + ":00");
-    rkFact(dl, t("rk.f.cache"), f.cache_pct + " %");
-    rkFact(dl, t("rk.f.model"), String(f.fav_model || "—"));
-    const bd = f.best_day && f.best_day.date ? new Date(f.best_day.date + "T12:00:00") : null;
-    rkFact(dl, t("rk.f.best"), fmtCount(f.best_day ? f.best_day.tokens : 0), bd ? bd.toLocaleDateString(LANG === "es" ? "es-ES" : "en-GB", { day: "numeric", month: "short" }) : "");
-    rkFact(dl, t("rk.f.quijotes"), String(f.quijotes).replace(".", LANG === "es" ? "," : "."), t("rk.f.quijotesSmall"));
-    rkFact(dl, t("rk.f.msgs"), fmtCount(f.msgs));
-  }
-
-  function rkRenderComm() {
-    const dl = $("rkComm");
-    dl.replaceChildren();
-    // "All time": everyone since they joined, history included (server 3.6.1+). Answers and the busiest hour
-    // only exist per week, so they aren't shown then.
-    const all = RK.period === "all" && RK.board && RK.board.ok && RK.board.community_all;
-    $("rkCommT").textContent = t(all ? "rk.commAllT" : "rk.commT");
-    const c = RK.board && RK.board.ok ? (all ? RK.board.community_all : RK.board.community) : null;
-    if (!c) { dl.append(el("div", "rk-sub", RK.board ? t("rk.offline") : t("rk.loading"))); return; }
-    rkFact(dl, t("rk.c.people"), String(c.people));
-    rkFact(dl, t("rk.c.tokens"), fmtCount(c.nocache), t("rk.c.withCache", { n: fmtCount(c.cache) }));
-    rkFact(dl, t("rk.c.ips"), String(c.ips));
-    if (!all) rkFact(dl, t("rk.c.msgs"), fmtCount(c.msgs));
-    rkFact(dl, t("rk.c.model"), c.models && c.models.length ? String(c.models[0].id) : "—");
-    if (all) { /* no busiest hour for all time */ } else if (c.peak) {
-      const local = (c.peak.hour_utc - new Date().getTimezoneOffset() / 60 + 48) % 24;
-      rkFact(dl, t("rk.c.peak"), String(Math.floor(local)).padStart(2, "0") + ":00");
-    } else rkFact(dl, t("rk.c.peak"), "—");
-    if (c.record) rkFact(dl, t("rk.c.record"), fmtCount(c.record.output), c.record.handle ? "@" + c.record.handle : "");
-  }
-
-  async function rkAction(btnId, fn, onOk) {
-    const b = $(btnId);
-    if (b) b.disabled = true;
-    try {
-      const r = await fn();
-      if (r && r.ok) { if (onOk) await onOk(r); }
-      return r;
-    } catch (e) {
-      return { ok: false, code: "error" };
-    } finally {
-      if (b) b.disabled = false;
-    }
-  }
-
-  $("rkJoinBtn").onclick = async () => {
-    $("rkJoinErr").textContent = "";
-    const h = $("rkHandle").value.trim().replace(/^@/, "");
-    const r = await rkAction("rkJoinBtn", () => api().rank_join(h), () => showToast(t("rk.joined", { h }), "success"));
-    if (!r || !r.ok) $("rkJoinErr").textContent = rkErr(r);
-    loadRanking();
-  };
-  $("rkHandle").addEventListener("keydown", (e) => { if (e.key === "Enter") $("rkJoinBtn").click(); });
-  $("rkClaimBtn").onclick = async () => {
-    $("rkJoinErr").textContent = "";
-    const r = await rkAction("rkClaimBtn", () => api().rank_link_claim($("rkCode").value), (x) => showToast(t("rk.linked", { h: x.handle || "" }), "success"));
-    if (!r || !r.ok) $("rkJoinErr").textContent = rkErr(r);
-    loadRanking();
-  };
-  $("rkCode").addEventListener("keydown", (e) => { if (e.key === "Enter") $("rkClaimBtn").click(); });
-  $("rkSyncBtn").onclick = async () => {
-    const r = await rkAction("rkSyncBtn", () => api().rank_sync());
-    if (r && r.ok) showToast(t("rk.uploaded", { n: fmtCount((r.accepted || {}).nocache || 0) }), "success");
-    else showToast(rkErr(r), "error");
-    loadRanking();
-  };
-  $("rkLinkBtn").onclick = async () => {
-    $("rkMeErr").textContent = "";
-    const r = await rkAction("rkLinkBtn", () => api().rank_link_start());
-    if (!r || !r.ok) { $("rkMeErr").textContent = rkErr(r); return; }
-    $("rkLinkCode").textContent = r.code;
-    RK.linkUntil = Date.now() + (Number(r.expires_in) || 60) * 1000;
-    $("rkLinkBox").hidden = false;
-    clearInterval(RK.linkTimer);
-    const tick = () => {
-      const left = Math.round((RK.linkUntil - Date.now()) / 1000);
-      if (left <= 0) {
-        clearInterval(RK.linkTimer);
-        $("rkLinkBox").hidden = true;
-        loadRanking(true);
-        return;
-      }
-      $("rkLinkLeft").textContent = t("rk.linkLeft", { s: left });
-    };
-    tick();
-    RK.linkTimer = setInterval(tick, 1000);
-  };
-  $("rkMoreBtn").onclick = () => { RK.settings = !RK.settings; rkRender(); };
-  $("rkRenameBtn").onclick = async () => {
-    $("rkMeErr").textContent = "";
-    const h = $("rkRename").value.trim().replace(/^@/, "");
-    const r = await rkAction("rkRenameBtn", () => api().rank_set_handle(h), () => showToast(t("rk.renamed", { h }), "success"));
-    if (!r || !r.ok) $("rkMeErr").textContent = rkErr(r);
-    else $("rkRename").value = "";
-    loadRanking(true);
-  };
-  $("rkPauseBtn").onclick = async () => {
-    const paused = !(RK.status && RK.status.paused);
-    await rkAction("rkPauseBtn", () => api().rank_pause(paused));
-    loadRanking(true);
-  };
-  $("rkLeaveBtn").onclick = () => confirmDialog(t("rk.leaveT"), t("rk.leaveB"), async () => {
-    const r = await api().rank_leave();
-    if (r && r.ok) { showToast(t("rk.left"), "success"); RK.me = null; RK.settings = false; }
-    else showToast(rkErr(r), "error");
-    loadRanking();
-  }, t("rk.leave"));
-  document.querySelectorAll("#rkKinds button").forEach((b) => { b.onclick = () => { RK.kind = b.dataset.kind; rkSwitchBoard(); }; });
-  document.querySelectorAll("#rkPeriods button").forEach((b) => { b.onclick = () => { RK.period = b.dataset.period; rkSwitchBoard(); }; });
 
   /* ---------- Hover guide (floating tooltip + footer) ---------- */
   const tipEl = $("floatTip");
@@ -5630,10 +6613,12 @@
     if (lang === LANG) { renderLangPick(); return; }
     LANG = lang;
     applyStrings();
+    if (window.refreshOnboardingStrings) window.refreshOnboardingStrings();
     ["healthIssues", "healthLastErr", "logBox", "noticeList"].forEach((id) => { $(id).dataset.key = ""; });
     if (state) renderState(state);
     if (lastTokenStats) renderTokenStats(lastTokenStats);
-    rkRender();
+    renderRestorePoints(lastRestorePoints);
+    tickRadarClock();
     refresh(false);
     loadAppSettings();
     loadUpdateState();
@@ -6065,6 +7050,145 @@
     window.__openReport = openReport;  // for tools/preview_ui.py
   })();
 
+  /* ---------- Administrator permission + first-run tour ---------- */
+  const ADMIN_KEY = "infcode.adminDismissed";
+  const OB_STEPS = 4;
+  const OB = { step: 0, admin: null, done: false };
+
+  function adminDismissed() {
+    try { return sessionStorage.getItem(ADMIN_KEY) === "1"; } catch (e) { return false; }
+  }
+
+  function paintAdminState(admin) {
+    OB.admin = admin;
+    const banner = $("adminBanner");
+    if (banner) banner.hidden = admin !== false || adminDismissed();
+    const dot = $("obAdminDot");
+    const state = $("obAdminState");
+    const btn = $("obAdminBtn");
+    if (dot) dot.className = "ob-status " + (admin === false ? "warn" : admin ? "ok" : "");
+    if (state) {
+      state.textContent = admin === false ? t("ob.adminOff")
+        : admin ? t("ob.adminOn") : t("ob.adminChecking");
+    }
+    if (btn) btn.hidden = admin !== false;
+  }
+
+  async function loadAdminState() {
+    if (!api() || !api().get_admin_status) return;
+    try {
+      const r = await api().get_admin_status();
+      if (r && r.ok && typeof r.admin === "boolean") paintAdminState(r.admin);
+    } catch (e) { /* older build: leave the alert hidden */ }
+  }
+
+  function setOnboardStep(n) {
+    OB.step = Math.max(0, Math.min(OB_STEPS - 1, Number(n) || 0));
+    const card = $("onboardCard");
+    if (!card) return;
+    card.dataset.step = String(OB.step);
+    card.querySelectorAll("[data-ob-step]").forEach((s) => {
+      s.classList.toggle("active", Number(s.dataset.obStep) === OB.step);
+    });
+    card.querySelectorAll("[data-ob-dot]").forEach((s) => {
+      const i = Number(s.dataset.obDot);
+      s.classList.toggle("active", i === OB.step);
+      s.classList.toggle("done", i < OB.step);
+    });
+    card.querySelectorAll(".ob-pip").forEach((p, i) => {
+      p.classList.toggle("active", i === OB.step);
+      p.classList.toggle("done", i < OB.step);
+    });
+    $("obStepLabel").textContent = t("ob.stepOf", { n: OB.step + 1, total: OB_STEPS });
+    $("obBack").hidden = OB.step === 0;
+    $("obNext").textContent = OB.step === OB_STEPS - 1 ? t("ob.start") : t("ob.next");
+    $("onboardBg").setAttribute("aria-labelledby", "obTitle" + (OB.step + 1));
+    if (OB.step === 2) loadAdminState();
+  }
+
+  function openOnboarding(step = 0) {
+    const bg = $("onboardBg");
+    if (!bg) return;
+    bg.classList.remove("closing");
+    bg.classList.add("show");
+    document.body.classList.add("onboarding-open");
+    setOnboardStep(step);
+    setTimeout(() => { const b = $("obNext"); if (b) b.focus(); }, 80);
+  }
+
+  async function closeOnboarding(markDone = true) {
+    const bg = $("onboardBg");
+    if (!bg || !bg.classList.contains("show")) return;
+    bg.classList.add("closing");
+    document.body.classList.remove("onboarding-open");
+    setTimeout(() => bg.classList.remove("show", "closing"), 180);
+    if (markDone && !OB.done) {
+      OB.done = true;
+      try { await api().complete_onboarding(); } catch (e) { /* keep the tour closed anyway */ }
+    }
+  }
+
+  async function maybeShowOnboarding() {
+    if (!api() || !api().get_onboarding_state) return;
+    try {
+      const r = await api().get_onboarding_state();
+      if (r && r.ok && r.done === false) {
+        if (typeof r.admin === "boolean") paintAdminState(r.admin);
+        setTimeout(() => openOnboarding(0), 550);
+      }
+    } catch (e) { /* no tour on an older backend */ }
+  }
+
+  async function restartAsAdmin() {
+    const btns = [$("btnAdminRestart"), $("obAdminBtn")].filter(Boolean);
+    btns.forEach((b) => { b.disabled = true; });
+    try {
+      const r = await api().relaunch_as_admin();
+      if (r && r.ok) {
+        showToast(t("admin.restarting"), "success");
+        // The elevated copy starts clean: finish the tour now so it does not replay there.
+        if ($("onboardBg").classList.contains("show")) closeOnboarding(true);
+        return;
+      }
+      showToast((r && r.message) || t("admin.failed"), "error");
+    } catch (e) {
+      showToast(t("admin.failed"), "error");
+    }
+    btns.forEach((b) => { b.disabled = false; });
+  }
+
+  function refreshOnboardingStrings() {
+    if (!$("onboardBg")) return;
+    setOnboardStep(OB.step);
+    paintAdminState(OB.admin);
+  }
+  window.refreshOnboardingStrings = refreshOnboardingStrings;
+
+  $("btnAdminDismiss").onclick = () => {
+    try { sessionStorage.setItem(ADMIN_KEY, "1"); } catch (e) {}
+    $("adminBanner").hidden = true;
+  };
+  $("btnAdminRestart").onclick = restartAsAdmin;
+  $("obAdminBtn").onclick = restartAsAdmin;
+  $("obNext").onclick = () => {
+    if (OB.step >= OB_STEPS - 1) closeOnboarding(true);
+    else setOnboardStep(OB.step + 1);
+  };
+  $("obBack").onclick = () => setOnboardStep(OB.step - 1);
+  $("obSkip").onclick = () => closeOnboarding(true);
+  $("btnShowTour").onclick = () => openOnboarding(0);
+
+  document.addEventListener("keydown", (e) => {
+    if (!$("onboardBg").classList.contains("show")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); $("obNext").click(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); $("obBack").click(); }
+    else if (e.key === "Escape") { e.preventDefault(); closeOnboarding(true); }
+  });
+
+  window.openOnboarding = openOnboarding;
+  window.closeOnboarding = closeOnboarding;
+  window.showAdminBanner = () => paintAdminState(false);
+
   // Opening animation: number the sections, play the cascade once, then get out of the way.
   initGliders();
   numberStagger();
@@ -6080,12 +7204,19 @@
     loadAppSettings();
     loadUpdateState();
     loadNotices();
+    loadAdminState();
+    loadRadar();
+    loadRestorePoints();
+    loadLegacyState();
+    maybeShowOnboarding();
     setInterval(loadNotices, 60000);
     setInterval(loadAppSettings, 30000);
     setInterval(loadUpdateState, 60000);
     setInterval(loadTokenStats, 45000);
-    // The server only rebuilds the boards every 5 min, so polling faster just costs reads.
-    setInterval(() => { if (document.body.dataset.view === "ranking" && !document.hidden) loadRanking(true); }, 300000);
+    setInterval(loadRadar, 60000);
+    setInterval(loadLegacyState, 60000);
+    setInterval(loadRestorePoints, 300000);
+    setInterval(tickRadarClock, 1000);
     setInterval(() => refresh(false), 3000);
   }
 

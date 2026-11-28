@@ -33,7 +33,7 @@ These are the usual reasons, all with an innocent explanation:
 | Firewall rules | Only if the user turns on the optional "kill switch" (blocks OpenCode if the proxy is down). Off by default. | `src/ouc_firewall.py` |
 | Downloads files | Only from known sources, and only when needed: the Tor Expert Bundle from torproject.org mirrors (if the user picks Tor), whisper.cpp + a speech model from GitHub/Hugging Face (if the user turns on voice typing), and infcode's own updates from github.com/krystaldevrblx/infcode. | `src/tor_manager.py`, `src/opencode_extras.py`, `src/updater.py` |
 | Updates itself | Downloads the new exe from `https://github.com/krystaldevrblx/infcode/latest.json`. The file is checked against an **Ed25519 signature** and its SHA-256 before it's used; an unsigned or changed file is refused. Can be turned off. | `src/updater.py` |
-| Hides its windows / runs commands hidden | Background commands (`warp-cli`, `netsh`, `schtasks` cleanup) run without flashing console windows. Only the optional firewall kill switch needs administrator rights, and Windows asks the user first (UAC). | `src/ouc_common.py` (`run_hidden`) |
+| Hides its windows / runs commands hidden | Background commands (`warp-cli`, `netsh`, `schtasks` cleanup) run without flashing console windows. infcode asks to restart as administrator on first run so repairs and the firewall kill switch can work; Windows shows its own UAC prompt and the user can decline and keep using the app. | `src/ouc_common.py` (`run_hidden`), `src/infcode_app.py` (`relaunch_as_admin`) |
 
 What infcode does **not** do: no keylogging, no screen capture, no reading of passwords, cookies, browser data or
 files outside OpenCode/infcode, no remote shell, no crypto mining, no ads, no payments. It never asks for money.
@@ -46,8 +46,6 @@ files outside OpenCode/infcode, no remote shell, no crypto mining, no ads, no pa
   - `/api/notices`: announcements from the infcode team every few minutes (plain text only, shown in the app).
   - `/api/report`: only when the user presses "Report a problem". The user sees the report before sending; it
     holds logs and settings, not chats.
-  - `/api/rank`: only if the user joins the optional ranking. Sends token counts, model ids and a hash of message
-    ids, never chat text, titles, projects or file names.
 - **Health checks**: `https://opencode.ai/` and `https://cloudflare.com/cdn-cgi/trace` (to tell "offline" from
   "proxy broken").
 - **Site icons** for the optional project icon field (the site itself, Google's or DuckDuckGo's favicon service).

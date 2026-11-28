@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Iterator
 
 APP_NAME = "infcode"
-VERSION = "3.8.1"
+VERSION = "1.0.0"
 BRAND = "infcode"
 # Before 3.0 the app was called "infcode". These names are only used to migrate old installs
 # and to recognise (and clean up) what an old version left behind.

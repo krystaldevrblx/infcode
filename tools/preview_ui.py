@@ -32,9 +32,11 @@ import tempfile
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-EDGE_CANDIDATES = (
+BROWSER_CANDIDATES = (
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
 )
 
 # Injected into every preview: one frame should show the final state, not a colour change halfway through.
@@ -345,7 +347,7 @@ def main() -> int:
                     default="ok", help="autotor: use with --mode tor (infcode switched to Tor by itself)")
     ap.add_argument("--mode", choices=("warp", "tor", "custom", "clean", "vpn"), default="warp", help="connection type")
     ap.add_argument("--vpn", choices=("on", "off", "wait", "wg", "wgauto"), default="on", help="with --mode vpn: VPN state")
-    ap.add_argument("--view", choices=("simple", "advanced", "ranking"), default=None,
+    ap.add_argument("--view", choices=("simple", "advanced"), default=None,
                     help="default: advanced when --tab is given (logs are Advanced-only), otherwise simple")
     ap.add_argument("--tab", default=None, help="log tab to open: guard | keeper | opencode | blacklist")
     ap.add_argument("--page", choices=("index", "notify", "tray"), default="index")
@@ -372,21 +374,20 @@ def main() -> int:
     ap.add_argument("--modal", choices=("report", "report-files", "report-sent", "report-error"), default="",
                     help="open the Report-a-problem dialog (empty, with files + preview, sent, or rate-limited)")
     ap.add_argument("--lang", choices=("en", "es"), default="en", help="UI language (what Python would pass in)")
-    ap.add_argument("--rank", choices=("in", "out", "review"), default="in",
-                    help="ranking view: joined / not joined / joined but in review (use with --view ranking)")
+    ap.add_argument("--legacy", action="store_true", help="mock an openhop install (shows the switch banner)")
     ap.add_argument("--out", default=str(pathlib.Path(tempfile.gettempdir()) / "infcode_preview.png"))
     args = ap.parse_args()
     TURBO_MOCK["synced"] = TURBO_MOCK["last_ok"] = time.time() - 240   # "up to date · 4 min ago"
     TURBO_MOCK.update(TURBO_STATES[args.turbo])
 
-    edge = next((e for e in EDGE_CANDIDATES if pathlib.Path(e).is_file()), None)
-    if not edge:
-        raise SystemExit("Microsoft Edge not found (needed for headless screenshots).")
+    browser = next((e for e in BROWSER_CANDIDATES if pathlib.Path(e).is_file()), None)
+    if not browser:
+        raise SystemExit("Edge or Chrome not found (needed for headless screenshots).")
 
     if args.page == "notify":
-        return shoot_notify(edge, args)
+        return shoot_notify(browser, args)
     if args.page == "tray":
-        return shoot_tray(edge, args)
+        return shoot_tray(browser, args)
     view = args.view or ("advanced" if args.tab else "simple")
 
     html = (pathlib.Path(args.html) if args.html else ROOT / "src" / "ui" / "index.html").read_text(encoding="utf-8")
@@ -421,7 +422,7 @@ def main() -> int:
         "{ get: (o, k) => o[k] || (async () => ({ ok: true, message: 'mock' })) }) };</script>"
         % (json.dumps(view), json.dumps(state), json.dumps(settings),
            json.dumps(update), json.dumps(tokens), json.dumps(localize(mock_notices(args.notices, args.lang), args.lang)),
-           mock_vpns(), mock_rank(args.rank))
+           mock_vpns(), mock_tools(args.legacy))
     )
     html = html.replace('/*INFCODE_LANG*/"en"', json.dumps(args.lang), 1)
     # A screenshot is one frame: with transitions on, Edge can capture the status card and switches halfway
@@ -463,43 +464,33 @@ def main() -> int:
         pathlib.Path(args.save_html).write_text(html, encoding="utf-8")
         print(args.save_html)
         return 0
-    shoot(edge, html, args.size, args.out, args.scale)
+    shoot(browser, html, args.size, args.out, args.scale)
     return 0
 
 
-def mock_rank(kind: str) -> str:
-    """JS object members for the rank_* API (made-up handles and numbers)."""
+def mock_tools(show_legacy: bool) -> str:
+    """JS object members for the radar, restore points and the openhop switch."""
     now = int(time.time())
-    joined = kind != "out"
-    status = {"ok": True, "joined": joined, "handle": "bernat" if joined else "", "paused": False,
-              "last_sync": now - 1500, "last_result": "ok", "next_at": now + 5700, "review": kind == "review"}
-    names = ["nightshift", "pixelmonk", "bernat", "tokyo_dev", "lunaria", "kraken.io", "m4rta", "dev-oso", "zeta", "quokka"]
-    vals = [48_200_000, 31_900_000, 22_700_000, 19_100_000, 12_400_000, 8_800_000, 5_300_000, 2_100_000, 900_000, 120_000]
-    rows = [{"rank": i + 1, "handle": n, "value": v} for i, (n, v) in enumerate(zip(names, vals))]
-    if kind == "review":
-        rows = [r for r in rows if r["handle"] != "bernat"]
-        for i, r in enumerate(rows):
-            r["rank"] = i + 1
-    me = {"handle": "bernat", "value": 22_700_000, "rank": 3, "status": "review" if kind == "review" else "ok"} if joined else None
-    board = {"ok": True, "kind": "nocache", "period": "week", "week": "2026-11-16", "rows": rows, "total": 37, "me": me,
-             "community": {"week": "2026-11-16", "people": 37, "nocache": 214_000_000, "cache": 6_100_000_000, "msgs": 48_210,
-                           "ips": 1_204, "models": [{"id": "deepseek-v4.1-flash-free", "tokens": 120_000_000}],
-                           "peak": {"hour_utc": 18, "tokens": 30_000_000}, "record": {"output": 61_532, "handle": "pixelmonk"}},
-             "community_all": {"people": 52, "nocache": 1_380_000_000, "cache": 41_200_000_000, "ips": 6_870,
-                               "models": [{"id": "deepseek-v4.1-flash-free", "tokens": 610_000_000}],
-                               "record": {"output": 61_532, "handle": "pixelmonk"}}}
-    me_full = {"ok": True, "account": "a123", "handle": "bernat", "status": me["status"] if me else "ok", "created": now * 1000,
-               "handle_change_at": now * 1000 + 3 * 86400_000, "week": "2026-11-16",
-               "totals": {"week": {"nocache": 22_700_000, "cache": 640_000_000, "ips": 64}, "all": {"nocache": 22_700_000, "cache": 640_000_000, "ips": 64}},
-               "devices": [{"id": "d1", "label": "Windows PC", "created": 0, "last_seen": (now - 1500) * 1000, "this": True},
-                           {"id": "d2", "label": "Laptop", "created": 0, "last_seen": (now - 26 * 3600) * 1000, "this": False}],
-               "devices_max": 5, "next_in": 7200}
-    fun = {"ok": True, "empty": False, "msgs": 6125, "nocache": 16_964_207, "cache": 619_807_311, "week_nocache": 2_285_150,
-           "cache_pct": 98, "speed": 47, "longest": 17_584, "streak": 4, "days_active": 4,
-           "best_day": {"date": "2026-11-15", "tokens": 13_176_151}, "fav_hour": 19, "hour_kind": "evening",
-           "fav_model": "deepseek-v4.1-flash-free", "quijotes": 33.9, "hops": 64, "good_hops": 9}
-    return ("rank_status: async () => (%s), rank_board: async () => (%s), rank_me: async () => (%s), rank_stats: async () => (%s)"
-            % (json.dumps(status), json.dumps(board), json.dumps(me_full), json.dumps(fun)))
+    hours = [0] * 24
+    for h, n in ((9, 4), (10, 11), (11, 8), (12, 2), (14, 9), (15, 17), (16, 6), (17, 5)):
+        hours[h] = n
+    radar = {"ok": True, "day": time.strftime("%Y-%m-%d", time.gmtime()), "messages": sum(hours),
+             "chats": 4, "tokens": 1_840_000, "hours": hours, "new_ips": 7, "working_ips": 5,
+             "limits": 3, "continues": 3, "spent": 2,
+             "reset_at": now + 6 * 3600 + 24 * 60, "seconds_left": 6 * 3600 + 24 * 60, "updated": now}
+    points = {"ok": True, "max": 5, "folder": r"C:\Users\you\AppData\Local\infcode\restore",
+              "points": [
+                  {"id": "20261128-164012", "when": "2026-11-28 16:40", "version": "1.0.0",
+                   "note": "before update", "sessions": 241, "size": 41_943_040},
+                  {"id": "20261127-101522", "when": "2026-11-27 10:15", "version": "1.0.0",
+                   "note": "", "sessions": 236, "size": 40_894_464}]}
+    legacy = {"ok": True, "installed": bool(show_legacy), "running": bool(show_legacy),
+              "has_settings": bool(show_legacy), "imported": False,
+              "can_import": bool(show_legacy),
+              "folder": r"C:\Users\you\AppData\Local\openhop"}
+    return ("get_limit_radar: async () => (%s), list_restore_points: async () => (%s), "
+            "get_legacy_state: async () => (%s)"
+            % (json.dumps(radar), json.dumps(points), json.dumps(legacy)))
 
 
 def mock_notices(kind: str, lang: str = "en") -> dict:
@@ -533,18 +524,18 @@ def _own_version() -> str:
     return m.group(1) if m else ""
 
 
-def shoot_notify(edge: str, args) -> int:
+def shoot_notify(browser: str, args) -> int:
     """Notification popup on a desktop-like backdrop (the real page background is transparent)."""
     html = (ROOT / "src" / "ui" / "notify.html").read_text(encoding="utf-8")
     backdrop = "<style>html{background:linear-gradient(135deg,#3b4a5e,#26313f)!important}</style>"
     html = html.replace("</head>", ERROR_OVERLAY + backdrop + "</head>", 1)
     html = html.replace("</body>", "<script>window.__previewNotice && window.__previewNotice(%s, %s);</script></body>"
                         % (json.dumps(args.notice), json.dumps(args.lang)), 1)
-    shoot(edge, html, args.size if args.size != "1180x790" else "640x200", args.out)
+    shoot(browser, html, args.size if args.size != "1180x790" else "640x200", args.out)
     return 0
 
 
-def shoot_tray(edge: str, args) -> int:
+def shoot_tray(browser: str, args) -> int:
     """Tray menu (280x312) on a desktop-like backdrop, with a mocked renderMenu() call."""
     st = localize(mock_state(args.state, args.mode), args.lang)
     h = st["health"]
@@ -555,11 +546,11 @@ def shoot_tray(edge: str, args) -> int:
                 "height:auto!important}body{width:auto!important;height:auto!important;padding:24px}</style>")
     html = html.replace("</head>", ERROR_OVERLAY + backdrop + "</head>", 1)
     html = html.replace("</body>", "<script>renderMenu(%s);</script></body>" % json.dumps(menu), 1)
-    shoot(edge, html, args.size if args.size != "1180x790" else "560x380", args.out)
+    shoot(browser, html, args.size if args.size != "1180x790" else "560x380", args.out)
     return 0
 
 
-def shoot(edge: str, html: str, size: str, out: str, scale: float = 1.0) -> None:
+def shoot(browser: str, html: str, size: str, out: str, scale: float = 1.0) -> None:
     work = pathlib.Path(tempfile.mkdtemp(prefix="infcode_preview_"))
     page = work / "preview.html"
     page.write_text(html, encoding="utf-8")
@@ -567,11 +558,11 @@ def shoot(edge: str, html: str, size: str, out: str, scale: float = 1.0) -> None
     shot = pathlib.Path(out)
     shot.unlink(missing_ok=True)
     subprocess.run(
-        [edge, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={work / 'profile'}",
+        [browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={work / 'profile'}",
          f"--window-size={w},{h}", f"--force-device-scale-factor={scale:g}", "--virtual-time-budget=3000", f"--screenshot={out}", page.as_uri()],
         capture_output=True, timeout=90,
     )
-    # Newer Edge (158+) returns before the headless browser has written the file: wait until it's there and stable.
+    # Newer Edge/Chrome returns before the headless browser has written the file: wait until it's there and stable.
     deadline, last = time.time() + 60, -1
     while time.time() < deadline:
         size_now = shot.stat().st_size if shot.is_file() else -1

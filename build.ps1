@@ -173,6 +173,8 @@ $ArgsList = @(
     "--hidden-import", "updater",
     "--hidden-import", "notices",
     "--hidden-import", "rank",
+    "--hidden-import", "power_tools",
+    "--hidden-import", "legacy_import",
     "--hidden-import", "infcode_tray",
     "--hidden-import", "pystray",
     "--hidden-import", "pystray._win32",
