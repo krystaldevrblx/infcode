@@ -1,7 +1,8 @@
 """Automatic updates for the infcode exe.
 
 How it works:
-1. Every few hours the app reads https://github.com/krystaldevrblx/infcode/latest.json ({version, url, sha256, size}).
+1. Every few hours the app reads https://raw.githubusercontent.com/krystaldevrblx/infcode/main/latest.json
+   ({version, url, sha256, size}).
 2. If that exe is different from the one running (by SHA-256, so a version label alone never causes a loop),
    it's downloaded to %LOCALAPPDATA%\\infcode\\update\\ and checked against the SHA-256.
 3. It's installed when the user clicks "Update now", or on its own the next time infcode starts
@@ -29,14 +30,14 @@ from pathlib import Path
 
 from ouc_common import DEST_DIR, VERSION, L, append_log
 
-LATEST_URL = "https://github.com/krystaldevrblx/infcode/latest.json"
+LATEST_URL = "https://raw.githubusercontent.com/krystaldevrblx/infcode/main/latest.json"
 ALLOWED_PREFIX = "https://github.com/krystaldevrblx/infcode/"
 # Updates must be signed with the infcode dev team's release key (Ed25519; the private keys never leave the dev PC,
 # see tools/make_update_keys.mjs). So even someone who takes over the website or the Cloudflare account
 # can't push their own exe to everyone. Primary key first; the backup is kept offline in case it's lost.
 UPDATE_KEYS = (
-    "3a67ea1eabd571b735257fd089881c380f5007784d13efe86e48f0bee4fa860c",  # primary
-    "2ca14a87daaba558945f3fe91e1b55b7264766d400ee644b5ba27963d3768f5a",  # backup (offline)
+    "3f407b00be51fcd9c271d953e673d4c4b3bd68d1630ad4166b8d2131c7addb3f",  # primary
+    "14132e6fe67cb453be5fde25770d1277e890ddef1f2a13d8d95788f6e35b2b73",  # backup (offline)
 )
 
 
